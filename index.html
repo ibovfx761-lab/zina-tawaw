@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>USDT کارگێڕ</title>
+
+<!-- PWA -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="USDT کارگێڕ">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1e40af">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%231e40af'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='78' r='32' fill='none' stroke='white' stroke-width='6'/%3E%3Ctext x='90' y='86' text-anchor='middle' font-size='28' font-weight='900' font-family='Arial' fill='white'%3E%24%3C/text%3E%3Crect x='50' y='112' width='80' height='8' rx='4' fill='rgba(255,255,255,0.5)'/%3E%3Crect x='62' y='128' width='56' height='8' rx='4' fill='rgba(255,255,255,0.3)'/%3E%3C/svg%3E">
+<link rel="manifest" id="pwa-manifest">
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7fc; --card:#fff; --ink:#0a1430; --soft:#4a5578; --faded:#8a93b0;
+  --line:#e6ecf5; --line-soft:#f0f4fa;
+  --primary:#1e40af; --primary-l:#2563eb; --pgrad:linear-gradient(135deg,#2563eb 0%,#1e40af 100%);
+  --buy:#16a34a; --buy-bg:#dcfce7; --sell:#dc2626; --sell-bg:#fee2e2;
+  --orange:#ea580c; --orange-bg:#ffedd5;
+  --purple:#7c3aed; --purple-bg:#ede9fe;
+  --teal:#0891b2; --teal-bg:#cffafe;
+  --pink:#db2777; --pink-bg:#fce7f3;
+  --tap:48px;
+}
+[data-theme="dark"]{
+  --bg:#0a1430; --card:#131f44; --ink:#f4f7fc; --soft:#b4bdd6; --faded:#6a7290;
+  --line:#1f2c54; --line-soft:#182040;
+  --buy-bg:#0d2818; --sell-bg:#2c1310;
+  --orange-bg:#2a1810; --purple-bg:#1e1b4b; --teal-bg:#0c2e35;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{font-family:'Vazirmatn',-apple-system,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:20px}
+.n{font-family:'Plus Jakarta Sans',monospace;direction:ltr;font-feature-settings:'tnum'}
+
+/* ─── APP HEADER ─── */
+.app-header{padding:16px 20px 10px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);z-index:50}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:38px;height:38px;background:var(--pgrad);color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans';font-weight:800;font-size:15px;box-shadow:0 6px 14px -4px rgba(37,99,235,.4)}
+.brand-text{font-size:17px;font-weight:700}
+.brand-sub{font-size:11px;color:var(--faded);font-weight:500}
+.hbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.hbtn:active{transform:scale(.94)}
+
+/* ─── CONTAINER & SECTIONS ─── */
+.wrap{padding:0 16px 16px}
+.sec{display:none;animation:fi .3s ease}
+.sec.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── HOME HERO ─── */
+.hero{background:var(--pgrad);border-radius:28px;padding:22px 20px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 14px 36px -10px rgba(37,99,235,.5)}
+.hero::before{content:'';position:absolute;top:-50px;left:-50px;width:220px;height:220px;background:radial-gradient(circle,rgba(255,255,255,.14) 0%,transparent 65%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-40px;right:-30px;width:170px;height:170px;background:radial-gradient(circle,rgba(255,255,255,.07) 0%,transparent 65%);pointer-events:none}
+.hero-stats{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;position:relative;z-index:1}
+.hero-col{text-align:center}
+.hero-lbl{font-size:10px;opacity:.72;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;color:#fff}
+.hero-val{font-size:26px;font-weight:900;letter-spacing:-.5px;color:#fff;line-height:1.1;font-family:'Plus Jakarta Sans','Vazirmatn',sans-serif}
+.hero-val.profit-up{color:#bbf7d0}
+.hero-val.profit-down{color:#fecaca}
+.hero-unit{font-size:10px;opacity:.6;font-weight:600;color:#fff;margin-top:2px}
+.hero-sep{width:1px;height:30px;background:rgba(255,255,255,.2);margin:0 8px}
+
+/* ─── MENU GRID ─── */
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;transition:.2s;font-family:inherit;color:var(--ink);min-height:82px;text-align:center}
+.mc:active{transform:scale(.95)}
+.mi{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.mi svg{width:18px;height:18px;stroke-width:2.2}
+.ml{font-size:11px;font-weight:700}
+.mi.c-buy{background:var(--buy-bg);color:var(--buy)}
+.mi.c-sell{background:var(--sell-bg);color:var(--sell)}
+.mi.c-blue{background:#dbeafe;color:var(--primary-l)}
+.mi.c-purple{background:var(--purple-bg);color:var(--purple)}
+.mi.c-orange{background:var(--orange-bg);color:var(--orange)}
+.mi.c-teal{background:var(--teal-bg);color:var(--teal)}
+.mi.c-pink{background:var(--pink-bg);color:var(--pink)}
+.mi.c-ink{background:var(--line-soft);color:var(--soft)}
+
+/* Goal progress on home */
+.home-goal-strip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;cursor:pointer}
+.home-goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.home-goal-title{font-size:14px;font-weight:700}
+.home-goal-pct{font-size:13px;font-weight:800;color:var(--primary-l)}
+.home-goal-bar{height:7px;background:var(--line-soft);border-radius:100px;overflow:hidden}
+.home-goal-fill{height:100%;background:var(--pgrad);border-radius:100px;transition:width .5s ease}
+
+/* ─── CARD ─── */
+.card{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:18px;margin-bottom:12px}
+.card-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card-title{font-size:14px;font-weight:700}
+.card-link{font-size:12px;color:var(--primary-l);cursor:pointer;font-weight:600}
+
+/* ─── BACK BAR ─── */
+.bb{display:flex;align-items:center;gap:10px;padding:0 0 14px}
+.bb-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;font-weight:600;transition:.2s}
+.bb-btn:active{transform:scale(.92)}
+.bb-title{font-size:20px;font-weight:800;letter-spacing:-.4px}
+
+/* ─── STATS GRID ─── */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.sm-lbl{font-size:10px;color:var(--faded);text-transform:uppercase;letter-spacing:.8px;font-weight:700;margin-bottom:6px}
+.sm-val{font-size:20px;font-weight:800;letter-spacing:-.5px}
+.sm-val.up{color:var(--buy)} .sm-val.down{color:var(--sell)}
+.sm-sub{font-size:11px;color:var(--faded);margin-top:3px;font-weight:500}
+
+/* ─── LIST ITEMS ─── */
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-soft);cursor:pointer}
+.li:last-child{border-bottom:none}
+.li-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.li-icon.buy{background:var(--buy-bg);color:var(--buy)}
+.li-icon.sell{background:var(--sell-bg);color:var(--sell)}
+.li-icon.exp{background:var(--orange-bg);color:var(--orange)}
+.li-icon.tr{background:var(--teal-bg);color:var(--teal)}
+.li-icon.cash-in{background:var(--buy-bg);color:var(--buy)}
+.li-icon.cash-out{background:var(--sell-bg);color:var(--sell)}
+.li-icon.debt-owe{background:var(--sell-bg);color:var(--sell)}
+.li-icon.debt-given{background:#dbeafe;color:var(--primary-l)}
+.li-body{flex:1;min-width:0}
+.li-title{font-size:13px;font-weight:700;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li-sub{font-size:11px;color:var(--faded);font-weight:500}
+.li-right{text-align:left;flex-shrink:0}
+.li-amt{font-size:14px;font-weight:800;letter-spacing:-.3px}
+.li-extra{font-size:11px;margin-top:2px;font-weight:600}
+.li-extra.up{color:var(--buy)} .li-extra.down{color:var(--sell)}
+
+/* ─── HISTORY GROUPED ─── */
+.hist-day-header{font-size:12px;font-weight:700;color:var(--faded);padding:10px 0 6px;text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid var(--line-soft);margin-bottom:0}
+.hist-day-summary{font-size:11px;color:var(--faded);font-weight:500}
+
+/* ─── TABS ─── */
+.tabs{display:flex;gap:4px;background:var(--line-soft);padding:3px;border-radius:12px;margin-bottom:12px}
+.tab{flex:1;min-height:36px;border-radius:9px;border:none;background:transparent;color:var(--soft);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.tab.active{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+
+/* ─── PILLS ─── */
+.pills{display:flex;gap:6px;overflow-x:auto;padding:4px 0;margin-bottom:10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{padding:5px 12px;border-radius:100px;border:1px solid var(--line);background:var(--card);color:var(--soft);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit;transition:.2s}
+.pill.active{background:var(--primary-l);color:#fff;border-color:var(--primary-l)}
+
+/* ─── FORMS ─── */
+.ig{margin-bottom:12px}
+.il{display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:var(--soft)}
+.input,.select{width:100%;min-height:var(--tap);padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-family:inherit;transition:.2s}
+.input:focus,.select:focus{outline:none;border-color:var(--primary-l);box-shadow:0 0 0 3px #dbeafe}
+.btn{width:100%;min-height:var(--tap);padding:0 18px;border-radius:13px;border:none;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:.2s;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn-buy{background:var(--buy);color:#fff} .btn-sell{background:var(--sell);color:#fff}
+.btn-primary{background:var(--primary-l);color:#fff} .btn-orange{background:var(--orange);color:#fff}
+.btn-purple{background:var(--purple);color:#fff} .btn-teal{background:var(--teal);color:#fff}
+.btn-outline{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.btn3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+
+/* Calc preview */
+.cprev{background:#dbeafe;border-radius:13px;padding:14px;margin:10px 0}
+[data-theme="dark"] .cprev{background:var(--line-soft)}
+.crow{display:flex;justify-content:space-between;padding:5px 0;font-size:13px}
+.crow.total{border-top:1px dashed rgba(0,0,0,.1);margin-top:5px;padding-top:10px;font-weight:800;font-size:15px}
+[data-theme="dark"] .crow.total{border-top-color:rgba(255,255,255,.1)}
+.clbl{color:var(--soft)} .cval{font-weight:700}
+
+/* Sell profit box */
+.sbox{background:var(--line-soft);border-radius:13px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+.srow{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:var(--soft);font-weight:600}
+.sdiv{height:1px;background:var(--line);margin:5px 0}
+.srow.prow{font-size:16px;font-weight:800;color:var(--ink);padding-top:10px}
+
+/* ─── MODAL ─── */
+.modal{display:none;position:fixed;inset:0;background:rgba(10,20,48,.5);z-index:200;align-items:flex-end;justify-content:center;backdrop-filter:blur(8px)}
+.modal.active{display:flex}
+.mc-content{background:var(--bg);width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:8px 18px 30px;max-height:92vh;overflow-y:auto;animation:slideUp .3s cubic-bezier(.4,0,.2,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.mhandle{width:38px;height:4px;background:var(--line);border-radius:2px;margin:8px auto 14px}
+.mhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mtitle{font-size:18px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:9px}
+.micon{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff}
+.xbtn{width:34px;height:34px;border-radius:9px;border:none;background:var(--line-soft);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-100px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:11px;font-size:13px;font-weight:700;z-index:300;transition:transform .3s ease;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.ok{background:var(--buy);color:#fff} .toast.err{background:var(--sell);color:#fff}
+
+/* ─── EMPTY ─── */
+.empty{text-align:center;padding:28px 16px;color:var(--faded)}
+.empty-ico{width:56px;height:56px;margin:0 auto 12px;background:var(--line-soft);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.empty-t{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.empty-s{font-size:12px}
+
+/* ─── PROFIT SECTION ─── */
+.phero{background:var(--pgrad);border-radius:0 0 32px 32px;padding:20px 18px 26px;margin:-20px -16px 18px;position:relative;overflow:hidden;box-shadow:0 12px 30px -8px rgba(37,99,235,.45)}
+.phero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.1) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+.phero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;position:relative;z-index:1}
+.phero-back{width:36px;height:36px;border-radius:11px;border:none;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.phero-back:active{transform:scale(.92)}
+.dot-grid{display:flex;flex-wrap:wrap;gap:4px;width:110px;justify-content:flex-end}
+.pd{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
+.pd.pp{background:#bbf7d0} .pd.pl{background:#fecaca} .pd.pt{background:#fff;box-shadow:0 0 5px rgba(255,255,255,.8)}
+.phero-body{position:relative;z-index:1;text-align:center}
+.phero-lbl{font-size:12px;color:rgba(255,255,255,.75);font-weight:600;margin-bottom:6px}
+.phero-amt{font-size:42px;font-weight:800;letter-spacing:-1.5px;color:#fff;line-height:1.05;margin-bottom:3px}
+.phero-amt.pu{color:#bbf7d0} .phero-amt.pd2{color:#fecaca}
+.phero-sub{font-size:12px;color:rgba(255,255,255,.6);font-weight:500}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
+.pcard-ico{font-size:16px;margin-bottom:4px}
+.pcard-lbl{font-size:10px;color:var(--faded);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.pcard-val{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+.pcard-unit{font-size:10px;color:var(--faded);font-weight:600;margin-top:2px}
+.pcard.best .pcard-val{color:var(--buy)} .pcard.today .pcard-val{color:var(--primary-l)}
+
+/* ─── CASH SECTION ─── */
+.cash-hero{background:var(--pgrad);border-radius:26px;padding:20px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 28px -8px rgba(37,99,235,.45)}
+.cash-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(255,255,255,.14) 0%,transparent 65%);pointer-events:none}
+.cash-bal-row{display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;margin-bottom:16px;position:relative;z-index:1}
+.cash-bal-sep{background:rgba(255,255,255,.2);height:38px}
+.cash-bal{text-align:center}
+.cash-bal-lbl{font-size:10px;opacity:.72;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.cash-bal-val{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.cash-bal-unit{font-size:10px;opacity:.6;font-weight:600;margin-top:2px}
+
+/* Donut */
+.donut-wrap{position:relative;width:160px;height:160px;margin:0 auto 12px}
+.donut-svg{transform:rotate(-90deg)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.donut-lbl{font-size:10px;color:var(--faded);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.donut-val{font-size:20px;font-weight:800;letter-spacing:-.5px;margin-top:2px}
+.donut-unit{font-size:10px;color:var(--faded);font-weight:600}
+
+/* Account rows */
+.acc-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.acc-row:last-child{border-bottom:none}
+.acc-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;flex-shrink:0;font-family:'Plus Jakarta Sans'}
+.acc-info{flex:1}
+.acc-name{font-size:13px;font-weight:700;margin-bottom:1px}
+.acc-pct{font-size:11px;color:var(--faded);font-weight:500}
+.acc-amt{text-align:left}
+.acc-amt-main{font-size:14px;font-weight:800;letter-spacing:-.3px}
+.acc-amt-unit{font-size:10px;color:var(--faded);font-weight:600;margin-top:1px}
+
+/* Breakdown bar */
+.breakdown-bar{display:flex;height:7px;border-radius:100px;overflow:hidden;gap:2px;margin-bottom:14px}
+.bb-seg{height:100%;border-radius:100px}
+
+/* Period buttons */
+.period-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 2px}
+.period-lbl{font-size:14px;font-weight:700}
+.period-tabs{display:flex;gap:3px;background:var(--line-soft);padding:3px;border-radius:9px}
+.period-btn{padding:4px 10px;border-radius:7px;border:none;background:transparent;color:var(--faded);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.period-btn.active{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+
+/* Bar chart */
+.bar-chart{display:flex;align-items:flex-end;justify-content:space-between;height:120px;padding:8px 0 0;gap:5px;border-bottom:1px solid var(--line-soft);margin-bottom:6px}
+.bc-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:5px}
+.bc-pair{display:flex;align-items:flex-end;gap:2px;width:100%;justify-content:center}
+.bc-bar{width:12px;border-radius:3px 3px 0 0;min-height:3px;transition:height .5s cubic-bezier(.4,0,.2,1)}
+.bc-bar.buy{background:var(--primary-l)} .bc-bar.sell{background:#f59e0b}
+.bc-lbl{font-size:9px;color:var(--faded);font-weight:600}
+.chart-legend{display:flex;justify-content:space-between;margin-bottom:12px}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--soft)}
+.leg-dot{width:9px;height:9px;border-radius:2px}
+
+/* ─── EXCHANGE HERO ─── */
+.ex-hero{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px}
+.ex-usdt-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.ex-usdt-ico{width:44px;height:44px;border-radius:13px;background:var(--buy-bg);color:var(--buy);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
+.ex-usdt-lbl{font-size:11px;color:var(--faded);font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
+.ex-usdt-val{font-size:26px;font-weight:800;letter-spacing:-.8px;color:var(--buy)}
+.ex-rates{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.ex-rate-sep{width:1px;height:32px;background:var(--line)}
+.ex-rate{display:flex;align-items:center;gap:8px}
+.ex-rate-ico{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ex-rate.buy .ex-rate-ico{background:var(--buy-bg);color:var(--buy)}
+.ex-rate.sell .ex-rate-ico{background:#fef3c7;color:#d97706}
+[data-theme="dark"] .ex-rate.sell .ex-rate-ico{background:#2a200a;color:#fbbf24}
+.ex-rate-lbl{font-size:10px;color:var(--faded);font-weight:600;margin-bottom:2px}
+.ex-rate-val{font-size:15px;font-weight:800}
+.ex-rate.buy .ex-rate-val{color:var(--buy)} .ex-rate.sell .ex-rate-val{color:#d97706}
+
+/* ─── DEBT SECTION ─── */
+.debt-person-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px;cursor:pointer;transition:.2s}
+.debt-person-card:active{transform:scale(.98)}
+.dpc-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.dpc-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0}
+.dpc-name{font-size:15px;font-weight:700}
+.dpc-type{font-size:11px;font-weight:600;margin-top:1px}
+.dpc-type.owe{color:var(--sell)} .dpc-type.given{color:var(--primary-l)}
+.dpc-bar-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:12px;font-weight:600}
+.dpc-bar{height:7px;background:var(--line-soft);border-radius:100px;overflow:hidden}
+.dpc-bar-fill{height:100%;border-radius:100px;transition:width .5s ease}
+.dpc-bar-fill.owe{background:var(--sell)} .dpc-bar-fill.given{background:var(--primary-l)}
+.dpc-footer{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;color:var(--faded);font-weight:500}
+.tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;margin-right:3px}
+.tag-ok{background:var(--buy-bg);color:var(--buy)} .tag-pend{background:var(--orange-bg);color:var(--orange)}
+
+/* Debt summary strip */
+.debt-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ds-card{border-radius:14px;padding:14px;text-align:center}
+.ds-card.owe{background:var(--sell-bg)} .ds-card.given{background:#dbeafe}
+.ds-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.ds-card.owe .ds-lbl{color:var(--sell)} .ds-card.given .ds-lbl{color:var(--primary-l)}
+.ds-val{font-size:20px;font-weight:800;letter-spacing:-.5px}
+.ds-card.owe .ds-val{color:var(--sell)} .ds-card.given .ds-val{color:var(--primary-l)}
+
+/* ─── PARTNERS SECTION ─── */
+.partner-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}
+.pc-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.pc-avatar{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff}
+.pc-name{font-size:15px;font-weight:700}
+.pc-role{font-size:11px;color:var(--faded);font-weight:500}
+.pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pc-stat{text-align:center;background:var(--line-soft);border-radius:10px;padding:10px 6px}
+.pc-stat-lbl{font-size:10px;color:var(--faded);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.pc-stat-val{font-size:15px;font-weight:800;color:var(--ink)}
+.pc-profit-bar{height:8px;background:var(--line-soft);border-radius:100px;overflow:hidden;margin-top:8px}
+.pc-profit-fill{height:100%;border-radius:100px;transition:width .5s ease}
+.partner-total-row{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+
+/* ─── GOALS SECTION ─── */
+.goal-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px;cursor:pointer;transition:.2s}
+.goal-card:active{transform:scale(.98)}
+.gc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.gc-title{font-size:15px;font-weight:700}
+.gc-badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+.gc-badge.done{background:var(--buy-bg);color:var(--buy)}
+.gc-badge.active{background:#dbeafe;color:var(--primary-l)}
+.gc-badge.failed{background:var(--sell-bg);color:var(--sell)}
+.gc-meta{font-size:11px;color:var(--faded);margin-bottom:10px;font-weight:500}
+.gc-bar{height:8px;background:var(--line-soft);border-radius:100px;overflow:hidden;margin-bottom:8px}
+.gc-fill{height:100%;border-radius:100px;transition:width .5s ease}
+.gc-fill.done{background:var(--buy)} .gc-fill.active{background:var(--pgrad)} .gc-fill.failed{background:var(--sell)}
+.gc-numbers{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.gc-hist-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12px}
+.gc-hist-item:last-child{border-bottom:none}
+
+/* ─── DASHBOARD MAIN CARD ─── */
+.dash-main{background:var(--pgrad);border-radius:28px;padding:24px 20px 20px;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:0 14px 36px -10px rgba(37,99,235,.5)}
+.dash-main::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.dash-profit-area{text-align:center;margin-bottom:20px;position:relative;z-index:1}
+.dash-profit-lbl{font-size:12px;color:rgba(255,255,255,.75);font-weight:600;margin-bottom:8px}
+.dash-profit-val{font-size:44px;font-weight:800;letter-spacing:-1.5px;color:#fff;line-height:1.05}
+.dash-profit-val.up{color:#bbf7d0} .dash-profit-val.down{color:#fecaca}
+.dash-profit-unit{font-size:12px;color:rgba(255,255,255,.55);font-weight:600;margin-top:4px}
+.dash-bal-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.dash-bal-card{background:rgba(255,255,255,.13);border-radius:16px;padding:14px 12px;text-align:center;border:1px solid rgba(255,255,255,.12)}
+.dash-bal-lbl{font-size:11px;color:rgba(255,255,255,.7);font-weight:600;margin-bottom:5px}
+.dash-bal-val{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.dash-bal-unit{font-size:10px;color:rgba(255,255,255,.5);font-weight:600;margin-top:2px}
+
+/* Home goal strip */
+.goal-home-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px;cursor:pointer}
+.ghc-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.ghc-title{font-size:13px;font-weight:700}
+.ghc-pct{font-size:13px;font-weight:800;color:var(--primary-l)}
+.ghc-bar{height:6px;background:var(--line-soft);border-radius:100px;overflow:hidden;margin-top:6px}
+.ghc-fill{height:100%;background:var(--pgrad);border-radius:100px;transition:width .5s ease}
+.ghc-fill.done{background:var(--buy)} .ghc-fill.fail{background:var(--sell)}
+
+/* ─── ANALYTICS SECTION ─── */
+.ana-tip{background:linear-gradient(135deg,#1e3a8a,#1e40af);border-radius:16px;padding:16px;margin-bottom:12px;color:#fff}
+.ana-tip-header{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px;font-weight:700}
+.ana-tip-body{font-size:12px;color:rgba(255,255,255,.8);line-height:1.6;font-weight:500}
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.detail-row:last-child{border-bottom:none}
+.dl{font-size:12px;color:var(--faded);font-weight:500}
+.dv{font-size:13px;font-weight:700}
+
+/* ─── EXPENSE ─── */
+.exp-bar-row{margin-bottom:6px}
+.exp-bar-hdr{display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px}
+.exp-bar-bg{height:7px;background:var(--line-soft);border-radius:100px;overflow:hidden}
+.exp-bar-fill{height:100%;background:var(--orange);border-radius:100px;transition:width .5s ease}
+
+/* ─── PROGRESS ─── */
+.pbar{width:100%;height:7px;background:var(--line-soft);border-radius:100px;overflow:hidden;margin-top:8px}
+.pbar-fill{height:100%;background:var(--primary-l);border-radius:100px;transition:width .5s ease}
+.pbar-fill.done{background:var(--buy)}
+
+/* ─── CLEAR MODAL ─── */
+.clear-overlay{position:fixed;inset:0;background:rgba(10,20,48,.6);z-index:500;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);padding:20px}
+.clear-box{background:var(--card);border-radius:22px;padding:26px 22px;width:100%;max-width:340px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+
+@media(min-width:481px){body{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+</style>
+</head>
+<body data-theme="light">
+
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-mark">U₮</div>
+    <div>
+      <div class="brand-text">USDT کارگێڕ</div>
+      <div class="brand-sub" id="todayDate">—</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="hbtn" id="exportBtn">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 12V4m0 0L8 8m4-4l4 4"/></svg>
+    </button>
+    <button class="hbtn" id="themeBtn">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ══ HOME ══ -->
+<section class="sec active" id="sec-home">
+
+  <!-- Main dashboard card -->
+  <div class="dash-main">
+    <!-- Profit center -->
+    <div class="dash-profit-area">
+      <div class="dash-profit-lbl">📅 قازانجی گشتی</div>
+      <div class="dash-profit-val n" id="h-profit">+0</div>
+      <div class="dash-profit-unit">IQD</div>
+    </div>
+
+    <!-- IQD + USDT bottom -->
+    <div class="dash-bal-row">
+      <div class="dash-bal-card">
+        <div class="dash-bal-lbl">💵 دینار</div>
+        <div class="dash-bal-val n" id="h-iqd">0</div>
+        <div class="dash-bal-unit">IQD</div>
+      </div>
+      <div class="dash-bal-card">
+        <div class="dash-bal-lbl">💎 USDT</div>
+        <div class="dash-bal-val n" id="h-usdt">0.00</div>
+        <div class="dash-bal-unit">USDT</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active goals on home -->
+  <div id="home-goals"></div>
+
+  <!-- Menu grid -->
+  <div class="menu-grid">
+    <button class="mc" onclick="go('cash')"><div class="mi c-blue"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></div><div class="ml">قاسە</div></button>
+    <button class="mc" onclick="go('exchange')"><div class="mi c-buy"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg></div><div class="ml">ئالوگۆڕ</div></button>
+    <button class="mc" onclick="go('profit')"><div class="mi c-purple"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></div><div class="ml">قازانج</div></button>
+    <button class="mc" onclick="go('history')"><div class="mi c-ink"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div class="ml">مێژوو</div></button>
+    <button class="mc" onclick="go('debt')"><div class="mi c-sell"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m-6 4h6m-6 4h4M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div><div class="ml">قەرز</div></button>
+    <button class="mc" onclick="go('partners')"><div class="mi c-purple"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div class="ml">هاوبەش</div></button>
+    <button class="mc" onclick="go('goals')"><div class="mi c-teal"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg></div><div class="ml">ئامانج</div></button>
+    <button class="mc" onclick="go('calc')"><div class="mi c-teal"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m-6 4h6m-6 4h4M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div><div class="ml">بژمێر</div></button>
+    <button class="mc" onclick="go('analytics')"><div class="mi c-pink"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div><div class="ml">شیکاری</div></button>
+  </div>
+
+  <button class="mc" onclick="go('expense')" style="width:100%;flex-direction:row;justify-content:flex-start;padding:12px 14px;gap:12px;margin-bottom:12px;min-height:auto">
+    <div class="mi c-orange" style="width:34px;height:34px"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
+    <div style="flex:1;text-align:right"><div class="ml" style="font-size:13px">خەرجی</div><div style="font-size:11px;color:var(--faded);font-weight:500;margin-top:1px">کرێ، خواردن، تەکنەلۆجیا...</div></div>
+    <span style="color:var(--faded);font-size:16px">‹</span>
+  </button>
+
+  <div class="card">
+    <div class="card-hdr"><div class="card-title">دوایین چالاکی</div><div class="card-link" onclick="go('history')">هەموو ‹</div></div>
+    <div id="recent-list"></div>
+  </div>
+
+  <button onclick="clearAllData()" style="width:100%;min-height:46px;border-radius:13px;border:1.5px solid var(--sell);background:transparent;color:var(--sell);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:6px;transition:.2s">
+    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+    سڕینەوەی هەموو داتاکان
+  </button>
+</section>
+
+<!-- ══ CASH ══ -->
+<section class="sec" id="sec-cash">
+  <div class="bb"><button class="bb-btn" onclick="go('home')">→</button><div class="bb-title">قاسە</div></div>
+  <div class="cash-hero">
+    <div class="cash-bal-row">
+      <div class="cash-bal">
+        <div class="cash-bal-lbl">دیناری عێراقی</div>
+        <div class="cash-bal-val n" id="cash-iqd">0</div>
+        <div class="cash-bal-unit">IQD</div>
+      </div>
+      <div class="cash-bal-sep"></div>
+      <div class="cash-bal">
+        <div class="cash-bal-lbl">USDT</div>
+        <div class="cash-bal-val n" id="cash-usdt">0.00</div>
+        <div class="cash-bal-unit">USDT</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="period-row">
+    <div class="period-lbl" id="cash-period-lbl">ئەم ٧ ڕۆژە</div>
+    <div class="period-tabs">
+      <button class="period-btn active" data-cp="week">٧ ڕۆژ</button>
+      <button class="period-btn" data-cp="month">مانگ</button>
+    </div>
+  </div>
+
+  <div class="card" style="padding:16px 14px">
+    <div class="chart-legend">
+      <div class="leg"><div class="leg-dot" style="background:var(--primary-l)"></div><span>کڕین USDT</span><strong class="n" id="cc-buy" style="color:var(--primary-l);margin-right:4px">0</strong></div>
+      <div class="leg"><div class="leg-dot" style="background:#f59e0b"></div><span>فرۆشتن USDT</span><strong class="n" id="cc-sell" style="color:#f59e0b;margin-right:4px">0</strong></div>
+    </div>
+    <div class="bar-chart" id="cash-chart"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div class="card-title">دابەشبوونی حیسابەکان</div></div>
+    <div class="donut-wrap">
+      <svg class="donut-svg" width="160" height="160" viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="62" fill="none" stroke="var(--line-soft)" stroke-width="18"/>
+        <g id="donut-segs"></g>
+      </svg>
+      <div class="donut-center">
+        <div class="donut-lbl">کۆی IQD</div>
+        <div class="donut-val n" id="donut-total">0</div>
+        <div class="donut-unit">IQD</div>
+      </div>
+    </div>
+    <div class="breakdown-bar" id="breakdown-bar"></div>
+    <div id="acc-list"></div>
+  </div>
+
+  <div class="btn2">
+    <button class="btn btn-buy" onclick="openM('cash-in')">+ زیادکردن</button>
+    <button class="btn btn-sell" onclick="openM('cash-out')">− کەمکردنەوە</button>
+  </div>
+  <button class="btn btn-outline" onclick="openM('transfer')" style="margin-bottom:12px">⇄ گواستنەوەی پارە</button>
+  <div class="card"><div class="card-hdr"><div class="card-title">دوایین جووڵەکان</div></div><div id="cash-moves"></div></div>
+</section>
+
+<!-- ══ EXCHANGE ══ -->
+<section class="sec" id="sec-exchange">
+  <div class="bb"><button class="bb-btn" onclick="go('home')">→</button><div class="bb-title">ئالوگۆڕ</div></div>
+  <div class="ex-hero">
+    <div class="ex-usdt-row">
+      <div class="ex-usdt-ico">₮</div>
+      <div><div class="ex-usdt-lbl">USDT لە دەستدا</div><div class="ex-usdt-val n" id="ex-bal">0.00</div></div>
+    </div>
+    <div class="ex-rates">
+      <div class="ex-rate buy"><div class="ex-rate-ico"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg></div><div><div class="ex-rate-lbl">نرخی کڕین</div><div class="ex-rate-val n" id="ex-buy-rate">—</div></div></div>
+      <div class="ex-rate-sep"></div>
+      <div class="ex-rate sell"><div class="ex-rate-ico"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4"/></svg></div><div><div class="ex-rate-lbl">نرخی فرۆشتن</div><div class="ex-rate-val n" id="ex-sell-rate">—</div></div></div>
+    </div>
+  </div>
+  <div class="btn2">
+    <button class="btn btn-buy" onclick="openM('buy')">+ کڕینی USDT</button>
+    <button class="btn btn-sell" onclick="openM('sell')">− فرۆشتنی USDT</button>
+  </div>
+  <div class="card"><div class="card-hdr"><div class="card-title">دوایین مامەڵەکان</div></div><div id="ex-list"></div></div>
+</section>
+
+<!-- ══ PROFIT ══ -->
+<section class="sec" id="sec-profit">
+  <div class="phero">
+    <div class="phero-top">
+      <button class="phero-back" onclick="go('home')"><svg width="19" height="19" fill="none" stroke="white" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
+      <div class="dot-grid" id="profit-dots"></div>
+    </div>
+    <div class="phero-body">
+      <div class="phero-lbl">قازانجی گشتی</div>
+      <div class="phero-amt n pu" id="profit-total">0</div>
+      <div class="phero-sub" id="profit-sub">— فرۆشتن</div>
+    </div>
+  </div>
+  <div class="pcards">
+    <div class="pcard best"><div class="pcard-ico">🔥</div><div class="pcard-lbl">باشترین ڕۆژ</div><div class="pcard-val n" id="p-bestday">0</div><div class="pcard-unit">IQD</div></div>
+    <div class="pcard today"><div class="pcard-ico">📅</div><div class="pcard-lbl">ئەمڕۆ</div><div class="pcard-val n" id="p-today">0</div><div class="pcard-unit">IQD</div></div>
+    <div class="pcard"><div class="pcard-ico">📆</div><div class="pcard-lbl">ئەم مانگە</div><div class="pcard-val n" id="p-month">0</div><div class="pcard-unit">IQD</div></div>
+  </div>
+  <div class="sg">
+    <div class="sm"><div class="sm-lbl">باشترین مامەڵە</div><div class="sm-val up n" id="p-best">0</div><div class="sm-sub">IQD</div></div>
+    <div class="sm"><div class="sm-lbl">خراپترین مامەڵە</div><div class="sm-val down n" id="p-worst">0</div><div class="sm-sub">IQD</div></div>
+  </div>
+  <div class="card"><div class="card-hdr"><div class="card-title">فرۆشتنەکان</div><div class="card-link" id="p-count">٠</div></div><div id="profit-list"></div></div>
+</section>
+
+<!-- ══ HISTORY ══ -->
+<section class="sec" id="sec-history">
+  <div class="bb"><button class="bb-btn" onclick="go('home')">→</button><div class="bb-title">مێژووی مامەڵە</div></div>
+  <div class="pills">
+    <button class="pill active" data-hf="all">هەموو</button>
+    <button class="pill" data-hf="buy">کڕین</button>
+    <button class="pill" data-hf="sell">فرۆشتن</button>
+    <button class="pill" data-hf="transfer">گواستنەوە</button>
+    <button class="pill" data-hf="expense">خەرجی</button>
+    <button class="pill" data-hf="today">ئەمڕۆ</button>
+    <button class="pill" data-hf="month">ئەم مانگە</button>
+  </div>
+  <div id="hist-grouped"></div>
+</section>
+
+<!-- ══ DEBT ══ -->
+<section class="sec" id="sec-debt">
+  <div class="bb"><button class="bb-btn" onclick="go('home')">→</button><div class="bb-title">قەرز</div></div>
+  <div class="debt-summary">
+    <div class="ds-card owe"><div class="ds-lbl">قەرزی لام</div><div class="ds-val n" id="d-owe">0</div></div>
+    <div class="ds-card given"><div class="ds-lbl">قەرزم داوە</div><div class="ds-val n" id="d-given">0</div></div>
+  </div>
+  <div class="btn2">
+    <button class="btn btn-sell" onclick="openM('debt-owe')">+ قەرزی لام</button>
+    <button class="btn btn-primary" onclick="openM('debt-given')">+ قەرزم داوە</button>
+  </div>
+  <div class="pills">
+    <button class="pill active" data-df="all">هەموو</button>
+    <button class="pill" data-df="owe">لای خۆم</button>
+    <button class="pill" data-df="given">داومە</button>
+    <button class="pill" data-df="pending">ماوە</button>
+    <button class="pill" data-df="paid">دراوەتەوە</button>
+  </div>
+  <div id="debt-list"></div>
+</section>
+
+<!-- ══ PARTNERS ══ -->
+<section class="sec" id="sec-partners">
+  <div class="bb"><button class="bb-btn" onclick="go('home')">→</button><div class="bb-title">هاوبەشەکان</div></div>
+  <div class="partner-total-row">
+    <div style="font-size:13px;font-weight:600;color:var(--soft)">کۆی قازانجی گشتی</div>
+    <div class="n" style="font-size:18px;font-weight:800;color:var(--buy)" id="pt-total">0 IQD</div>
+  </div>
+  <button class="btn btn-purple" onclick="openM('partner')" style="margin-bottom:12px">+ زیادکردنی هاوبەش</button>
+  <div id="partners-list"></div>
+  <div class="card" id="partner-summary" style="display:none">
+    <div class="card-hdr"><div class="card-title">دابەشکردنی خۆکار</div></div>
+    <div id="partner-share-info"></div>
+  </div>
+</section>
+
+<!-- ══ GOALS ══ -->
+<section class="sec" id="sec-goals">
+  <div class="bb"><button class="bb-btn" onclick="go('home')">→</button><div class="bb-title">ئامانجەکان</div></div>
+  <button class="btn btn-teal" onclick="openM('goal')" style="margin-bottom:12px">+ زیادکردنی ئامانج</button>
+  <div class="pills">
+    <button class="pill active" data-gf="all">هەموو</button>
+    <button class="pill" data-gf="financial">دارایی</button>
+    <button class="pill" data-gf="trading">بازرگانی</button>
+    <button class="pill" data-gf="weekly">هەفتانە</button>
+    <button class="pill" data-gf="monthly">مانگانە</button>
+    <button class="pill" data-gf="done">گەیشتوو</button>
+    <button class="pill" data-gf="failed">نەگەیشتوو</button>
+  </div>
+  <div id="goals-list"></div>
+</section>
+
+<!-- ══ CALCULATOR ══ -->
+<section class="sec" id="sec-calc">
+  <div class="bb"><button class="bb-btn" onclick="go('home')">→</button><div class="bb-title">بژمێر</div></div>
+
+  <div class="tabs">
+    <button class="tab active" data-ct="auto">ئۆتۆماتیک (لە جزدان)</button>
+    <button class="tab" data-ct="manual">دەستی</button>
+  </div>
+
+  <!-- AUTO: use USDT from wallet -->
+  <div id="calc-auto">
+    <div class="card">
+      <div class="card-hdr"><div class="card-title">USDT لە جزدانەکەت</div></div>
+      <div style="text-align:center;padding:16px 0">
+        <div style="font-size:36px;font-weight:800;color:var(--buy)" class="n" id="ca-usdt-bal">0.00</div>
+        <div style="font-size:12px;color:var(--faded);font-weight:500;margin-top:4px">USDT بەردەستە</div>
+      </div>
+      <div class="ig"><label class="il">نرخی فرۆشتن (IQD بۆ هەر ١ USDT)</label>
+        <input type="number" class="input n" id="ca-sell-rate" placeholder="1550" step="1" oninput="calcAuto()">
+      </div>
+      <div style="background:var(--buy-bg);border-radius:14px;padding:16px;margin-top:4px">
+        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px">
+          <span style="color:var(--soft)">USDT لە دەستدا</span>
+          <span class="n" style="font-weight:700" id="ca-r-usdt">0.00 USDT</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px">
+          <span style="color:var(--soft)">نرخی کڕین (FIFO)</span>
+          <span class="n" style="font-weight:700" id="ca-r-buycost">— IQD</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px">
+          <span style="color:var(--soft)">نرخی فرۆشتن</span>
+          <span class="n" style="font-weight:700" id="ca-r-sellrate">— IQD</span>
+        </div>
+        <div style="height:1px;background:rgba(22,163,74,.2);margin:6px 0"></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:17px;font-weight:800">
+          <span id="ca-r-lbl" style="color:var(--buy)">قازانج</span>
+          <span class="n" id="ca-r-profit" style="color:var(--buy)">— IQD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANUAL: custom amount -->
+  <div id="calc-manual" style="display:none">
+    <div class="card">
+      <div class="ig"><label class="il">بڕی USDT</label>
+        <input type="number" class="input n" id="cm-amount" placeholder="100" step="0.01" oninput="calcManual()">
+      </div>
+      <div class="ig"><label class="il">نرخی کڕین (IQD)</label>
+        <input type="number" class="input n" id="cm-buy" placeholder="1500" step="1" oninput="calcManual()">
+      </div>
+      <div class="ig"><label class="il">نرخی فرۆشتن (IQD)</label>
+        <input type="number" class="input n" id="cm-sell" placeholder="1550" step="1" oninput="calcManual()">
+      </div>
+      <div style="background:var(--line-soft);border-radius:14px;padding:16px;margin-top:4px;border:1px solid var(--line)">
+        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px">
+          <span style="color:var(--soft)">تێچووی کڕین</span>
+          <span class="n" style="font-weight:700" id="cm-r-cost">0 IQD</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px">
+          <span style="color:var(--soft)">دەستکەوتی فرۆشتن</span>
+          <span class="n" style="font-weight:700" id="cm-r-rev">0 IQD</span>
+        </div>
+        <div style="height:1px;background:var(--line);margin:6px 0"></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:17px;font-weight:800">
+          <span id="cm-r-lbl" style="color:var(--buy)">قازانج</span>
+          <span class="n" id="cm-r-profit" style="color:var(--buy)">0 IQD</span>
+        </div>
+        <div style="font-size:11px;color:var(--faded);margin-top:6px;font-weight:500;text-align:center" id="cm-r-pct"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ANALYTICS ══ -->
+<section class="sec" id="sec-analytics">
+  <div class="bb"><button class="bb-btn" onclick="go('home')">→</button><div class="bb-title">شیکاری</div></div>
+  <div class="tabs">
+    <button class="tab active" data-ap="day">٧ ڕۆژ</button>
+    <button class="tab" data-ap="month">٦ مانگ</button>
+  </div>
+  <div class="sm" style="margin-bottom:12px;background:var(--card)">
+    <div class="sm-lbl" id="ana-label">قازانجی ٧ ڕۆژ</div>
+    <div class="sm-val up n" id="ana-profit">0 IQD</div>
+    <div class="sm-sub" id="ana-sub">— مامەڵە</div>
+  </div>
+  <div class="card" style="padding:16px 14px">
+    <div class="card-hdr"><div class="card-title">قازانج بە کاتەژمێر</div></div>
+    <div style="display:flex;align-items:flex-end;height:130px;gap:5px;padding:8px 0 0;border-bottom:1px solid var(--line-soft)" id="ana-chart"></div>
+  </div>
+  <div id="ana-tips"></div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-title">ئامارە ورد و دەقیقەکان</div></div>
+    <div class="detail-row"><span class="dl">ناوەندی نرخی کڕین</span><span class="dv n" id="aa-buy">0</span></div>
+    <div class="detail-row"><span class="dl">ناوەندی نرخی فرۆشتن</span><span class="dv n" id="aa-sell">0</span></div>
+    <div class="detail-row"><span class="dl">پراوپڕی نرخ (Spread)</span><span class="dv n" id="aa-spread">0</span></div>
+    <div class="detail-row"><span class="dl">ناوەندی قازانج/مامەڵە</span><span class="dv n" id="aa-avg">0</span></div>
+    <div class="detail-row"><span class="dl">باشترین مامەڵە</span><span class="dv n" id="aa-best">0</span></div>
+    <div class="detail-row"><span class="dl">کۆی خەرجی</span><span class="dv n" id="aa-exp">0</span></div>
+    <div class="detail-row"><span class="dl">قازانجی پاک (دوای خەرجی)</span><span class="dv n" id="aa-net">0</span></div>
+  </div>
+</section>
+
+<!-- ══ EXPENSE ══ -->
+<section class="sec" id="sec-expense">
+  <div class="bb"><button class="bb-btn" onclick="go('home')">→</button><div class="bb-title">خەرجی</div></div>
+  <div class="sg">
+    <div class="sm"><div class="sm-lbl">کۆی خەرجی</div><div class="sm-val down n" id="exp-total">0</div><div class="sm-sub">IQD</div></div>
+    <div class="sm"><div class="sm-lbl">ئەم مانگە</div><div class="sm-val down n" id="exp-month">0</div><div class="sm-sub">IQD</div></div>
+  </div>
+  <button class="btn btn-orange" onclick="openM('expense')" style="margin-bottom:12px">+ زیادکردنی خەرجی</button>
+  <div class="card"><div class="card-hdr"><div class="card-title">خەرجی بە جۆر</div></div><div id="exp-cats"></div></div>
+  <div class="card"><div class="card-hdr"><div class="card-title">دوایین خەرجیەکان</div></div><div id="exp-list"></div></div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- ══ MODAL ══ -->
+<div class="modal" id="modal">
+  <div class="mc-content">
+    <div class="mhandle"></div>
+    <div class="mhdr">
+      <div class="mtitle"><span class="micon" id="m-icon">+</span><span id="m-title">زیادکردن</span></div>
+      <button class="xbtn" onclick="closeM()">×</button>
+    </div>
+    <div id="m-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="import-file" accept=".json" style="display:none" onchange="handleImport(event)">
+
+<script>
+// ═══════════════ ACCOUNTS ═══════════════
+const ACCS=[
+  {id:'usdt',name:'USDT',short:'₮',color:'#16a34a',isUsdt:true},
+  {id:'fib',name:'FIB',short:'F',color:'#2563eb'},
+  {id:'zaincash',name:'زین کاش',short:'Z',color:'#7c3aed'},
+  {id:'fastpay',name:'فاست پەی',short:'FP',color:'#0891b2'},
+  {id:'superkey',name:'سوپەر کی',short:'SK',color:'#ea580c'}
+];
+const IQD_ACCS=ACCS.filter(a=>!a.isUsdt);
+function getAcc(id){return ACCS.find(a=>a.id===id)||ACCS[1]}
+
+// ═══════════════ STATE ═══════════════
+const SK='usdt_v8';
+let S={transactions:[],cashMovements:[],transfers:[],expenses:[],debts:[],partners:[],goals:[],goalHistory:[],theme:'light'};
+function load(){try{const s=localStorage.getItem(SK);if(s){const p=JSON.parse(s);S={...S,...p};['transactions','cashMovements','transfers','expenses','debts','partners','goals','goalHistory'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]})}}catch(e){}}
+function save(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){toast('کێشە لە پاشەکەوتکردندا','err')}}
+
+// ═══════════════ UTILS ═══════════════
+const fmtN=n=>{if(!isFinite(n))n=0;return Math.round(n).toLocaleString('en-US');};
+const fmtI=n=>fmtN(n)+' IQD';
+const fmtU=n=>(isFinite(n)?n:0).toFixed(2);
+const fmtS=n=>fmtN(n);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function uid(){return Date.now()+'_'+Math.random().toString(36).slice(2,8)}
+function fmtDate(ts){
+  const d=new Date(ts),now=new Date(),diff=now-d,day=864e5;
+  const days=['یەکشەمە','دووشەمە','سێشەمە','چوارشەمە','پێنجشەمە','هەینی','شەمە'];
+  const months=['کانوونی دووەم','شوبات','ئازار','نیسان','مایس','حوزەیران','تەمموز','ئاب','ئەیلوول','تشرینی یەکەم','تشرینی دووەم','کانوونی یەکەم'];
+  if(diff<day&&now.getDate()===d.getDate())return 'ئەمڕۆ '+d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false});
+  if(diff<2*day)return 'دوێنێ '+d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false});
+  return days[d.getDay()]+' • '+d.getDate()+' '+months[d.getMonth()];
+}
+function dayKey(ts){const d=new Date(ts);d.setHours(0,0,0,0);return d.getTime()}
+
+// ═══════════════ BALANCES ═══════════════
+function accBal(id){
+  let b=0;const acc=getAcc(id);
+  S.transactions.forEach(t=>{
+    if(acc.isUsdt){if(t.type==='buy')b+=t.amount;if(t.type==='sell')b-=t.amount;}
+    else if(t.accountId===id){if(t.type==='buy')b-=t.total;if(t.type==='sell')b+=t.total;}
+  });
+  S.cashMovements.forEach(m=>{if(m.accountId===id)b+=(m.type==='in'?m.amount:-m.amount)});
+  S.transfers.forEach(t=>{if(t.from===id)b-=t.fromAmt;if(t.to===id)b+=t.toAmt});
+  S.expenses.forEach(e=>{if(e.accountId===id)b-=e.amount});
+  return b;
+}
+function totalIQD(){return IQD_ACCS.reduce((s,a)=>s+accBal(a.id),0)}
+function totalUSDT(){return accBal('usdt')}
+function totalProfit(){return S.transactions.filter(t=>t.type==='sell').reduce((s,t)=>s+(t.profit||0),0)}
+function totalExp(){return S.expenses.reduce((s,e)=>s+e.amount,0)}
+
+// ═══════════════ FIFO ═══════════════
+function fifoCost(sellAmt,excludeId=null){
+  const buys=[...S.transactions].filter(t=>t.type==='buy').sort((a,b)=>a.timestamp-b.timestamp);
+  const prevSells=[...S.transactions].filter(t=>t.type==='sell'&&t.id!==excludeId).sort((a,b)=>a.timestamp-b.timestamp);
+  const lots=buys.map(b=>({rate:b.rate,rem:b.amount}));
+  prevSells.forEach(s=>{let d=s.amount;for(const l of lots){if(d<=0)break;const u=Math.min(l.rem,d);l.rem-=u;d-=u}});
+  const avail=lots.reduce((s,l)=>s+l.rem,0);
+  if(avail<=0||sellAmt<=0)return{avgCost:0,avail};
+  let need=Math.min(sellAmt,avail),cost=0;
+  for(const l of lots){if(need<=0)break;if(l.rem<=0)continue;const u=Math.min(l.rem,need);cost+=u*l.rate;need-=u}
+  const actual=Math.min(sellAmt,avail);
+  return{avgCost:actual>0?cost/actual:0,avail};
+}
+
+// ═══════════════ MODAL ═══════════════
+let curModal=null,editItem=null,trFrom=null,trTo=null;
+
+function openM(type,item=null){
+  curModal=type;editItem=item;trFrom=null;trTo=null;
+  const cfgs={
+    buy:{title:'کڕینی USDT',icon:'+',bg:'var(--buy)'},
+    sell:{title:'فرۆشتنی USDT',icon:'−',bg:'var(--sell)'},
+    'cash-in':{title:'زیادکردنی پارە',icon:'+',bg:'var(--buy)'},
+    'cash-out':{title:'کەمکردنەوەی پارە',icon:'−',bg:'var(--sell)'},
+    transfer:{title:'گواستنەوەی پارە',icon:'⇄',bg:'var(--primary-l)'},
+    expense:{title:'خەرجی نوێ',icon:'−',bg:'var(--orange)'},
+    'debt-owe':{title:'قەرزی لای خۆم',icon:'↓',bg:'var(--sell)'},
+    'debt-given':{title:'قەرزم داوە',icon:'↑',bg:'var(--primary-l)'},
+    'debt-payment':{title:'دانەوەی بەشێک',icon:'✓',bg:'var(--buy)'},
+    partner:{title:'هاوبەشی نوێ',icon:'✚',bg:'var(--purple)'},
+    goal:{title:'ئامانجی نوێ',icon:'◎',bg:'var(--teal)'}
+  };
+  const c=cfgs[type]||{title:type,icon:'+',bg:'var(--primary-l)'};
+  document.getElementById('m-title').textContent=item?(type==='debt-payment'?'دانەوەی بەشێک':'دەستکاری')+' '+c.title.split('ی')[0]:c.title;
+  const ico=document.getElementById('m-icon');ico.textContent=c.icon;ico.style.background=c.bg;
+  document.getElementById('m-body').innerHTML=buildForm(type,item);
+  document.getElementById('modal').classList.add('active');
+  if(type==='buy'||type==='sell'){
+    ['m-amt','m-rate'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',updatePreview)});
+    const ac=document.getElementById('m-acc');if(ac)ac.addEventListener('change',updatePreview);
+    updatePreview();setTimeout(()=>document.getElementById('m-amt')?.focus(),300);
+  }
+  if(type==='transfer')renderTransferPicker();
+  if(type==='partner'){document.getElementById('m-share')?.addEventListener('input',updatePartnerPreview);updatePartnerPreview()}
+}
+
+function closeM(){document.getElementById('modal').classList.remove('active');editItem=null}
+
+function accSel(id,selId,onlyIqd=false){
+  const list=ACCS.filter(a=>a.id!==id&&(!onlyIqd||!a.isUsdt));
+  return`<select class="select" id="m-acc">${list.map(a=>`<option value="${a.id}"${a.id===selId?'selected':''}>${a.name}${a.isUsdt?'':' ('+fmtN(accBal(a.id))+' IQD)'}</option>`).join('')}</select>`;
+}
+
+function buildForm(type,item){
+  const cats=['کرێ','خواردن','ئەنترنێت','کارەبا','ئوتومبیل','تەکنەلۆجیا','تەندروستی','هیتر','تر'];
+  switch(type){
+    case 'buy':return`
+      <div class="ig"><label class="il">بڕی USDT</label><input type="number" class="input n" id="m-amt" placeholder="100" step="0.01" value="${item?.amount||''}"></div>
+      <div class="ig"><label class="il">نرخی کڕین (IQD)</label><input type="number" class="input n" id="m-rate" placeholder="1500" step="1" value="${item?.rate||''}"></div>
+      <div class="ig"><label class="il">حیسابی دینار (پارەی لێ دەچێت)</label>${accSel(null,item?.accountId||'fib',true)}<div id="m-acc-bal" style="font-size:11px;color:var(--faded);margin-top:4px;font-weight:600"></div></div>
+      <div class="ig"><label class="il">تێبینی</label><input type="text" class="input" id="m-note" placeholder="..." value="${esc(item?.note||'')}"></div>
+      <div class="cprev"><div class="crow"><span class="clbl">بڕی USDT</span><span class="cval n" id="p-amt">0.00 USDT</span></div><div class="crow"><span class="clbl">نرخی کڕین</span><span class="cval n" id="p-rate">0 IQD</span></div><div class="crow total"><span class="clbl">تێچوون</span><span class="cval n" id="p-total">0 IQD</span></div></div>
+      <div id="m-warn" style="display:none;background:var(--sell-bg);color:var(--sell);padding:10px 12px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:10px"></div>
+      <button class="btn btn-buy" onclick="submitForm()">${item?'نوێکردنەوە':'✓ پاشەکەوتکردنی کڕین'}</button>
+      ${item?`<button class="btn btn-outline" style="margin-top:8px" onclick="delItem('transactions')">سڕینەوە</button>`:''}`;
+    case 'sell':return`
+      <div class="ig"><label class="il">بڕی USDT بۆ فرۆشتن</label><input type="number" class="input n" id="m-amt" placeholder="100" step="0.01" value="${item?.amount||''}"><div id="m-usdt-avail" style="font-size:11px;color:var(--faded);margin-top:4px;font-weight:600"></div></div>
+      <div class="ig"><label class="il">نرخی فرۆشتن (IQD)</label><input type="number" class="input n" id="m-rate" placeholder="1550" step="1" value="${item?.rate||''}"></div>
+      <div class="ig"><label class="il">حیسابی دینار (پارەی بۆ دەچێت)</label>${accSel(null,item?.accountId||'fib',true)}</div>
+      <div class="ig"><label class="il">تێبینی</label><input type="text" class="input" id="m-note" placeholder="..." value="${esc(item?.note||'')}"></div>
+      <div class="sbox">
+        <div class="srow"><span>بڕی USDT</span><span class="n" id="s-amt">0.00 USDT</span></div>
+        <div class="srow"><span>نرخی فرۆشتن</span><span class="n" id="s-sell">0 IQD</span></div>
+        <div class="srow"><span>نرخی کڕین (FIFO)</span><span class="n" id="s-buy">—</span></div>
+        <div class="srow"><span>کۆی وەرگیراو</span><span class="n" id="s-total">0 IQD</span></div>
+        <div class="sdiv"></div>
+        <div class="srow prow"><span id="s-plbl" style="color:var(--soft)">قازانج/زەرەر</span><span class="n" id="s-profit" style="color:var(--faded)">—</span></div>
+      </div>
+      <div id="m-warn" style="display:none;background:var(--sell-bg);color:var(--sell);padding:10px 12px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:10px"></div>
+      <button class="btn btn-sell" onclick="submitForm()">${item?'نوێکردنەوە':'✓ پاشەکەوتکردنی فرۆشتن'}</button>
+      ${item?`<button class="btn btn-outline" style="margin-top:8px" onclick="delItem('transactions')">سڕینەوە</button>`:''}`;
+    case 'cash-in':case 'cash-out':return`
+      <div class="ig"><label class="il">حیساب</label>${accSel(null,item?.accountId||'fib')}</div>
+      <div class="ig"><label class="il">بڕی پارە</label><input type="number" class="input n" id="m-amt" placeholder="100000" step="1"></div>
+      <div class="ig"><label class="il">تێبینی</label><input type="text" class="input" id="m-note" placeholder="بۆچی..."></div>
+      <button class="btn ${type==='cash-in'?'btn-buy':'btn-sell'}" onclick="submitForm()">پاشەکەوتکردن</button>`;
+    case 'transfer':return`
+      <div class="ig"><label class="il">لە حیسابی</label><div id="tr-from" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px"></div></div>
+      <div class="ig"><label class="il">بۆ حیسابی</label><div id="tr-to" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px"></div></div>
+      <div class="ig"><label class="il">بڕی نێردراو</label><input type="number" class="input n" id="m-from-amt" placeholder="100000" step="0.01" oninput="syncTrAmt()"></div>
+      <div class="ig"><label class="il">بڕی وەرگیراو (ئەگەر جیاواز بێت)</label><input type="number" class="input n" id="m-to-amt" placeholder="—" step="0.01"></div>
+      <div class="ig"><label class="il">تێبینی</label><input type="text" class="input" id="m-note" placeholder="..."></div>
+      <button class="btn btn-primary" onclick="submitForm()">گواستنەوە</button>`;
+    case 'expense':return`
+      <div class="ig"><label class="il">حیساب</label>${accSel(null,item?.accountId||'fib')}</div>
+      <div class="ig"><label class="il">بڕی خەرجی (IQD)</label><input type="number" class="input n" id="m-amt" placeholder="50000" step="1" value="${item?.amount||''}"></div>
+      <div class="ig"><label class="il">جۆر</label><select class="select" id="m-cat">${cats.map(c=>`<option value="${c}"${item?.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>
+      <div class="ig"><label class="il">تێبینی</label><input type="text" class="input" id="m-note" placeholder="..." value="${esc(item?.note||'')}"></div>
+      <div style="background:var(--orange-bg);border-radius:11px;padding:11px 13px;margin-bottom:10px;font-size:12px;color:var(--orange);font-weight:600">
+        ئەم خەرجیە لە کامەوە بێت؟ — پارەکە لە حیسابی هەڵبژێردراو کەم دەبێت
+      </div>
+      <button class="btn btn-orange" onclick="submitForm()">${item?'نوێکردنەوە':'پاشەکەوتکردن'}</button>
+      ${item?`<button class="btn btn-outline" style="margin-top:8px" onclick="delItem('expenses')">سڕینەوە</button>`:''}`;
+    case 'debt-owe':case 'debt-given':return`
+      <div class="ig"><label class="il">ناوی کەس</label><input type="text" class="input" id="m-name" placeholder="ناو..." value="${esc(item?.name||'')}"></div>
+      <div class="ig"><label class="il">بڕی قەرز</label><input type="number" class="input n" id="m-amt" placeholder="500000" step="1" value="${item?.amount||''}"></div>
+      <div class="ig"><label class="il">دراو</label><select class="select" id="m-currency"><option value="IQD"${item?.currency==='IQD'?'selected':''}>دیناری عێراقی (IQD)</option><option value="USDT"${item?.currency==='USDT'?'selected':''}>دۆلار (USDT)</option></select></div>
+      <div class="ig"><label class="il">بەرواری گەڕاندنەوە (ئیختیاری)</label><input type="date" class="input" id="m-due" value="${item?.due||''}"></div>
+      <div class="ig"><label class="il">تێبینی</label><input type="text" class="input" id="m-note" placeholder="..." value="${esc(item?.note||'')}"></div>
+      ${item?`<div class="ig"><label class="il">دۆخ</label><select class="select" id="m-paid"><option value="false"${!item.paid?'selected':''}>ماوە</option><option value="true"${item.paid?'selected':''}>تەواو دراوەتەوە</option></select></div>`:''}
+      <button class="btn ${type==='debt-owe'?'btn-sell':'btn-primary'}" onclick="submitForm()">${item?'نوێکردنەوە':'پاشەکەوتکردن'}</button>
+      ${item?`<button class="btn btn-teal" style="margin-top:8px" onclick="openM('debt-payment',${JSON.stringify(item).replace(/"/g,'&quot;')})">دانەوەی بەشێک</button><button class="btn btn-outline" style="margin-top:8px" onclick="delItem('debts')">سڕینەوە</button>`:''}`;
+    case 'debt-payment':return`
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px">
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px">${esc(item?.name||'')}</div>
+        <div style="font-size:12px;color:var(--faded)">کۆی قەرز: <strong class="n">${fmtN(item?.amount||0)} ${item?.currency||'IQD'}</strong></div>
+        <div style="font-size:12px;color:var(--faded)">پێشتر درایەوە: <strong class="n">${fmtN((item?.payments||[]).reduce((s,p)=>s+p.amount,0))} ${item?.currency||'IQD'}</strong></div>
+        <div style="font-size:12px;color:var(--sell);font-weight:700">ماوە: <strong class="n">${fmtN((item?.amount||0)-(item?.payments||[]).reduce((s,p)=>s+p.amount,0))} ${item?.currency||'IQD'}</strong></div>
+      </div>
+      <div class="ig"><label class="il">بڕی دراوەتەوە</label><input type="number" class="input n" id="m-pay-amt" placeholder="${item?.amount||0}" step="1"></div>
+      <div class="ig"><label class="il">تێبینی</label><input type="text" class="input" id="m-note" placeholder="..."></div>
+      <button class="btn btn-buy" onclick="submitPayment()">✓ تۆمارکردن</button>`;
+    case 'partner':return`
+      <div class="ig"><label class="il">ناوی هاوبەش</label><input type="text" class="input" id="m-name" placeholder="ناو..." value="${esc(item?.name||'')}"></div>
+      <div class="ig"><label class="il">سەرمایەی هاوردەکراو (ئیختیاری)</label><input type="number" class="input n" id="m-invest" placeholder="1000000" step="1" value="${item?.invest||''}"></div>
+      <div class="ig"><label class="il">ڕێژەی قازانج (%)</label><input type="number" class="input n" id="m-share" placeholder="40" step="0.1" min="0" max="100" value="${item?.share||''}"></div>
+      <div class="ig"><label class="il">تێبینی</label><input type="text" class="input" id="m-note" placeholder="..." value="${esc(item?.note||'')}"></div>
+      <div class="cprev"><div class="crow"><span class="clbl">قازانجی گشتی</span><span class="cval n">${fmtI(totalProfit())}</span></div><div class="crow total"><span class="clbl">بەشی ئەم هاوبەشە</span><span class="cval n" id="pp-share">0 IQD</span></div></div>
+      <button class="btn btn-purple" onclick="submitForm()">${item?'نوێکردنەوە':'پاشەکەوتکردن'}</button>
+      ${item?`<button class="btn btn-outline" style="margin-top:8px" onclick="delItem('partners')">سڕینەوە</button>`:''}`;
+    case 'goal':return`
+      <div class="ig"><label class="il">ناوی ئامانج</label><input type="text" class="input" id="g-title" placeholder="مەبەستی من..." value="${esc(item?.title||'')}"></div>
+      <div class="ig"><label class="il">جۆر</label><select class="select" id="g-gtype"><option value="financial"${item?.gtype==='financial'?'selected':''}>دارایی (IQD)</option><option value="trading"${item?.gtype==='trading'?'selected':''}>بازرگانی (USDT)</option></select></div>
+      <div class="ig"><label class="il">ماوە</label><select class="select" id="g-period"><option value="daily"${item?.period==='daily'?'selected':''}>ڕۆژانە</option><option value="weekly"${item?.period==='weekly'?'selected':''}>هەفتانە</option><option value="monthly"${item?.period==='monthly'?'selected':''}>مانگانە</option><option value="custom"${item?.period==='custom'?'selected':''}>تایبەت</option></select></div>
+      <div class="ig"><label class="il">بڕی ئامانج</label><input type="number" class="input n" id="g-target" placeholder="5000" step="1" value="${item?.target||''}"></div>
+      <div class="ig"><label class="il">نیشانی داشبۆرد</label><select class="select" id="g-show"><option value="1"${item?.showHome!==false?'selected':''}>بەڵێ — لە داشبۆرد نیشان بدە</option><option value="0"${item?.showHome===false?'selected':''}>نەخێر</option></select></div>
+      <div class="ig"><label class="il">بەرواری کۆتایی (ئیختیاری)</label><input type="date" class="input" id="g-deadline" value="${item?.deadline||''}"></div>
+      <button class="btn btn-teal" onclick="submitForm()">${item?'نوێکردنەوە':'پاشەکەوتکردن'}</button>
+      ${item?`<button class="btn btn-outline" style="margin-top:8px" onclick="delItem('goals')">سڕینەوە</button>`:''}`;
+    default:return'';
+  }
+}
+
+// ─── Transfer picker ───
+function renderTransferPicker(){
+  const from=document.getElementById('tr-from');
+  const to=document.getElementById('tr-to');
+  if(!from||!to)return;
+  const btn=(a,sel,which)=>`<button type="button" onclick="pickTr('${which}','${a.id}')" style="display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:10px;border:2px solid ${sel===a.id?a.color:'var(--line)'};background:${sel===a.id?a.color+'22':'var(--card)'};cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;transition:.2s">
+    <span style="width:22px;height:22px;border-radius:6px;background:${a.color};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff">${a.short}</span>${a.name}
+  </button>`;
+  from.innerHTML=ACCS.map(a=>btn(a,trFrom,'from')).join('');
+  to.innerHTML=ACCS.filter(a=>a.id!==trFrom).map(a=>btn(a,trTo,'to')).join('');
+}
+function pickTr(which,id){
+  if(which==='from'){trFrom=id;if(trTo===id)trTo=null;}
+  else trTo=id;
+  renderTransferPicker();
+  syncTrAmt();
+}
+function syncTrAmt(){
+  const f=document.getElementById('m-from-amt');
+  const t=document.getElementById('m-to-amt');
+  if(f&&t&&!t.value)t.value=f.value;
+}
+
+// ─── Preview updates ───
+function updatePreview(){
+  const a=parseFloat(document.getElementById('m-amt')?.value)||0;
+  const r=parseFloat(document.getElementById('m-rate')?.value)||0;
+  const accId=document.getElementById('m-acc')?.value;
+  const total=a*r;
+
+  if(curModal==='buy'){
+    const p=id=>document.getElementById(id);
+    if(p('p-amt'))p('p-amt').textContent=fmtU(a)+' USDT';
+    if(p('p-rate'))p('p-rate').textContent=fmtN(r)+' IQD';
+    if(p('p-total'))p('p-total').textContent=fmtI(total);
+    if(p('m-acc-bal')&&accId){
+      let b=accBal(accId);
+      if(editItem?.accountId===accId&&editItem?.type==='buy')b+=editItem.total;
+      p('m-acc-bal').textContent=getAcc(accId).name+' ئێستا: '+fmtN(b)+' IQD';
+      p('m-acc-bal').style.color=b<total?'var(--sell)':'var(--faded)';
+    }
+    const w=p('m-warn');
+    if(w&&a>0&&r>0&&accId){
+      let b=accBal(accId);
+      if(editItem?.accountId===accId&&editItem?.type==='buy')b+=editItem.total;
+      if(b<total){w.textContent=`⚠ پارەی تەواو نییە! کەمە بە ${fmtN(total-b)} IQD`;w.style.display='block';}
+      else w.style.display='none';
+    }
+  }else if(curModal==='sell'){
+    const p=id=>document.getElementById(id);
+    const avail=totalUSDT()+(editItem?.type==='sell'?editItem.amount:0);
+    if(p('m-usdt-avail')){p('m-usdt-avail').textContent='لە دەستدا: '+fmtU(avail)+' USDT';p('m-usdt-avail').style.color=a>avail&&a>0?'var(--sell)':'var(--buy)';}
+    const excId=editItem?.type==='sell'?editItem.id:null;
+    const{avgCost}=fifoCost(a,excId);
+    const rev=a*r,cost=a*avgCost,pv=rev-cost;
+    const isP=pv>=0,has=a>0&&r>0&&avgCost>0;
+    if(p('s-amt'))p('s-amt').textContent=fmtU(a)+' USDT';
+    if(p('s-sell'))p('s-sell').textContent=fmtN(r)+' IQD';
+    if(p('s-buy'))p('s-buy').textContent=avgCost>0?fmtN(Math.round(avgCost))+' IQD':'—';
+    if(p('s-total'))p('s-total').textContent=fmtI(rev);
+    if(p('s-plbl')){p('s-plbl').textContent=has?(isP?'🟢 قازانج':'🔴 زەرەر'):'قازانج/زەرەر';p('s-plbl').style.color=has?(isP?'var(--buy)':'var(--sell)'):'var(--soft)';}
+    if(p('s-profit')){p('s-profit').textContent=has?((isP?'+':'')+fmtI(pv)):(avgCost===0?'تۆماری کڕین نییە':'—');p('s-profit').style.color=has?(isP?'var(--buy)':'var(--sell)'):'var(--faded)';}
+    const w=p('m-warn');
+    if(w){if(a>0&&avail<a){w.textContent=`⚠ ${fmtU(avail)} USDT تەنها هەیتە`;w.style.display='block';}else w.style.display='none';}
+  }
+}
+
+function updatePartnerPreview(){
+  const sh=parseFloat(document.getElementById('m-share')?.value)||0;
+  const p=document.getElementById('pp-share');
+  if(p)p.textContent=fmtI(totalProfit()*sh/100);
+}
+
+// ─── Submit ───
+function confirmSubmit(msg){
+  return new Promise(resolve=>{
+    const ov=document.createElement('div');
+    ov.style.cssText='position:fixed;inset:0;background:rgba(10,20,48,.55);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)';
+    ov.innerHTML=`<div style="background:var(--card);border-radius:20px;padding:24px 20px;width:100%;max-width:340px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+      <div style="font-size:28px;margin-bottom:12px">💾</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:8px">دڵنیابوونەوە</div>
+      <div style="font-size:13px;color:var(--soft);line-height:1.6;margin-bottom:20px">${msg}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button id="cf-no" style="min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">نەخێر</button>
+        <button id="cf-yes" style="min-height:44px;border-radius:11px;border:none;background:var(--primary-l);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">بەڵێ</button>
+      </div>
+    </div>`;
+    document.body.appendChild(ov);
+    document.getElementById('cf-yes').onclick=()=>{document.body.removeChild(ov);resolve(true)};
+    document.getElementById('cf-no').onclick=()=>{document.body.removeChild(ov);resolve(false)};
+  });
+}
+
+async function submitForm(){
+  const type=curModal,item=editItem;
+  const v=id=>{const el=document.getElementById(id);return el?el.value:''};
+  const n=id=>{return parseFloat(v(id))||0};
+
+  switch(type){
+    case 'buy':case 'sell':{
+      const amt=n('m-amt'),rate=n('m-rate'),accId=v('m-acc'),note=v('m-note').trim();
+      if(!amt||!rate){toast('بڕ و نرخ پێویستن','err');return}
+      const total=amt*rate;
+      if(type==='buy'){
+        let b=accBal(accId);if(item?.accountId===accId&&item?.type==='buy')b+=item.total;
+        if(b<total){toast(`پارەی تەواو لە ${getAcc(accId).name} نییە!`,'err');return}
+      }
+      if(type==='sell'){
+        let u=totalUSDT();if(item?.type==='sell')u+=item.amount;
+        if(u<amt){toast(`USDT-ی تەواوت نییە! ${fmtU(u)} USDT هەیتە`,'err');return}
+      }
+      const excId=type==='sell'?(item?.id||null):null;
+      const{avgCost}=fifoCost(amt,excId);
+      const profit=type==='sell'?(rate-avgCost)*amt:0;
+      const tx={id:item?.id||uid(),type,amount:amt,rate,total,profit,accountId:accId,note,timestamp:item?.timestamp||Date.now()};
+      if(item){const i=S.transactions.findIndex(t=>t.id===item.id);if(i>=0)S.transactions[i]=tx;}
+      else S.transactions.unshift(tx);
+      break;
+    }
+    case 'cash-in':case 'cash-out':{
+      const amt=n('m-amt'),accId=v('m-acc'),note=v('m-note').trim();
+      if(!amt){toast('بڕ پێویستە','err');return}
+      S.cashMovements.unshift({id:uid(),type:type==='cash-in'?'in':'out',accountId:accId,amount:amt,note,timestamp:Date.now()});
+      break;
+    }
+    case 'transfer':{
+      if(!trFrom||!trTo){toast('حیسابی نێردراو و وەرگر هەڵبژێرە','err');return}
+      if(trFrom===trTo){toast('دوو حیساب دەبێت جیاواز بن','err');return}
+      const fa=n('m-from-amt');let ta=n('m-to-amt');if(!ta)ta=fa;
+      if(!fa){toast('بڕ پێویستە','err');return}
+      S.transfers.unshift({id:uid(),from:trFrom,to:trTo,fromAmt:fa,toAmt:ta,note:v('m-note').trim(),timestamp:Date.now()});
+      break;
+    }
+    case 'expense':{
+      const amt=n('m-amt'),accId=v('m-acc'),cat=v('m-cat'),note=v('m-note').trim();
+      if(!amt){toast('بڕ پێویستە','err');return}
+      const exp={id:item?.id||uid(),accountId:accId,amount:amt,cat,note,timestamp:item?.timestamp||Date.now()};
+      if(item){const i=S.expenses.findIndex(e=>e.id===item.id);if(i>=0)S.expenses[i]=exp;}
+      else S.expenses.unshift(exp);
+      break;
+    }
+    case 'debt-owe':case 'debt-given':{
+      const name=v('m-name').trim(),amt=n('m-amt'),cur=v('m-currency'),due=v('m-due'),note=v('m-note').trim();
+      const paid=v('m-paid')==='true';
+      if(!name||!amt){toast('ناو و بڕ پێویستن','err');return}
+      const d={id:item?.id||uid(),type:type==='debt-owe'?'owe':'given',name,amount:amt,currency:cur,due,note,paid:item?paid:false,payments:item?.payments||[],timestamp:item?.timestamp||Date.now()};
+      if(item){const i=S.debts.findIndex(x=>x.id===item.id);if(i>=0)S.debts[i]=d;}
+      else S.debts.unshift(d);
+      break;
+    }
+    case 'partner':{
+      const name=v('m-name').trim(),sh=parseFloat(v('m-share'))||0,note=v('m-note').trim(),invest=n('m-invest');
+      if(!name||!sh){toast('ناو و ڕێژە پێویستن','err');return}
+      const other=S.partners.reduce((s,p)=>s+p.share,0)-(item?.share||0);
+      if(other+sh>100){toast('کۆی ڕێژەکان لە 100% زیاترە','err');return}
+      const p={id:item?.id||uid(),name,share:sh,invest,note,timestamp:item?.timestamp||Date.now()};
+      if(item){const i=S.partners.findIndex(x=>x.id===item.id);if(i>=0)S.partners[i]=p;}
+      else S.partners.unshift(p);
+      break;
+    }
+    case 'goal':{
+      const title=v('g-title').trim(),gtype=v('g-gtype'),period=v('g-period'),target=n('g-target'),deadline=v('g-deadline'),showHome=v('g-show')==='1';
+      if(!title||!target){toast('ناو و ئامانج پێویستن','err');return}
+      const g={id:item?.id||uid(),title,gtype,period,target,deadline,showHome,timestamp:item?.timestamp||Date.now()};
+      if(item){const i=S.goals.findIndex(x=>x.id===item.id);if(i>=0)S.goals[i]=g;}
+      else S.goals.unshift(g);
+      break;
+    }
+  }
+  // Confirm before saving
+  const _amt=parseFloat(document.getElementById('m-amt')?.value)||0;
+  const _rate=parseFloat(document.getElementById('m-rate')?.value)||0;
+  const msgs={
+    buy:`${_amt} USDT دەکڕیت بە ${fmtN(_rate)} IQD — کۆ: ${fmtN(_amt*_rate)} IQD`,
+    sell:`${_amt} USDT دەفرۆشیت بە ${fmtN(_rate)} IQD — کۆ: ${fmtN(_amt*_rate)} IQD`,
+    'cash-in':'زیادکردنی پارە — دڵنیایت؟',
+    'cash-out':'کەمکردنەوەی پارە — دڵنیایت؟',
+    transfer:'گواستنەوەی پارە — دڵنیایت؟',
+    expense:'تۆمارکردنی خەرجی — دڵنیایت؟',
+    'debt-owe':'تۆمارکردنی قەرز — دڵنیایت؟',
+    'debt-given':'تۆمارکردنی قەرزی داوە — دڵنیایت؟',
+    partner:'زیادکردنی هاوبەش — دڵنیایت؟',
+    goal:'زیادکردنی ئامانج — دڵنیایت؟'
+  };
+  const ok=await confirmSubmit(msgs[type]||'پاشەکەوت دەکرێت — دڵنیایت؟');
+  if(!ok)return;
+  save();renderAll();closeM();
+  toast(item?'نوێکرایەوە ✓':'پاشەکەوت کرا ✓','ok');
+}
+
+function submitPayment(){
+  if(!editItem)return;
+  const amt=parseFloat(document.getElementById('m-pay-amt')?.value)||0;
+  const note=document.getElementById('m-note')?.value.trim()||'';
+  if(!amt){toast('بڕ پێویستە','err');return}
+  const remain=(editItem.amount||0)-(editItem.payments||[]).reduce((s,p)=>s+p.amount,0);
+  if(amt>remain){toast(`زیاتر لە ماوە نابێت! ماوە: ${fmtN(remain)} ${editItem.currency||'IQD'}`,'err');return}
+  const i=S.debts.findIndex(d=>d.id===editItem.id);
+  if(i<0)return;
+  if(!S.debts[i].payments)S.debts[i].payments=[];
+  S.debts[i].payments.push({id:uid(),amount:amt,note,date:Date.now()});
+  if(amt>=remain)S.debts[i].paid=true;
+  save();renderAll();closeM();
+  toast('دراوەتەوە ✓','ok');
+}
+
+function delItem(arr){
+  if(!editItem)return;
+  if(!confirm('دڵنیایت لە سڕینەوە؟'))return;
+  S[arr]=S[arr].filter(x=>x.id!==editItem.id);
+  save();renderAll();closeM();toast('سڕایەوە','ok');
+}
+
+// ═══════════════ RENDER ═══════════════
+function renderAll(){
+  renderHome();renderCash();renderExchange();renderProfit();renderHistory();
+  renderDebt();renderPartners();renderGoals();renderAnalytics();renderExpense();renderCalc();
+}
+
+// ─── Activity item HTML ───
+function txHTML(t){
+  const isBuy=t.type==='buy',acc=getAcc(t.accountId);
+  const pr=(!isBuy&&t.profit!=null)?`<div class="li-extra ${t.profit>=0?'up':'down'}">${t.profit>=0?'+':''}${fmtN(t.profit)} IQD</div>`:'';
+  return`<div class="li" onclick="openM('${t.type}',${JSON.stringify(t).replace(/"/g,'&quot;')})">
+    <div class="li-icon ${t.type}">${isBuy?'+':'−'}</div>
+    <div class="li-body">
+      <div class="li-title">${isBuy?'کڕین':'فرۆشتن'} • <span class="n">${fmtU(t.amount)} USDT</span></div>
+      <div class="li-sub">${fmtDate(t.timestamp)} • ${acc.name}${t.note?' • '+esc(t.note):''}</div>
+    </div>
+    <div class="li-right"><div class="li-amt n">${fmtN(t.total)}</div>${pr}</div>
+  </div>`;
+}
+function expHTML(e){
+  const acc=getAcc(e.accountId);
+  return`<div class="li" onclick="openM('expense',${JSON.stringify(e).replace(/"/g,'&quot;')})">
+    <div class="li-icon exp">−</div>
+    <div class="li-body"><div class="li-title">${esc(e.cat)}${e.note?' • '+esc(e.note):''}</div><div class="li-sub">${fmtDate(e.timestamp)} • ${acc.name}</div></div>
+    <div class="li-right"><div class="li-amt n" style="color:var(--sell)">−${fmtN(e.amount)}</div></div>
+  </div>`;
+}
+function cashMHTML(c){
+  const isIn=c.type==='in',acc=getAcc(c.accountId);
+  return`<div class="li">
+    <div class="li-icon ${isIn?'cash-in':'cash-out'}">${isIn?'↑':'↓'}</div>
+    <div class="li-body"><div class="li-title">${isIn?'زیادکردنی پارە':'کەمکردنەوەی پارە'}</div><div class="li-sub">${fmtDate(c.timestamp)} • ${acc.name}${c.note?' • '+esc(c.note):''}</div></div>
+    <div class="li-right"><div class="li-amt n" style="color:${isIn?'var(--buy)':'var(--sell)'}">${isIn?'+':'−'}${fmtN(c.amount)}</div></div>
+  </div>`;
+}
+function trHTML(t){
+  const fa=getAcc(t.from),ta=getAcc(t.to);
+  return`<div class="li">
+    <div class="li-icon tr">⇄</div>
+    <div class="li-body"><div class="li-title">گواستنەوە: ${fa.name} → ${ta.name}</div><div class="li-sub">${fmtDate(t.timestamp)}${t.note?' • '+esc(t.note):''}</div></div>
+    <div class="li-right"><div class="li-amt n" style="color:var(--teal)">${fmtN(t.fromAmt)}</div></div>
+  </div>`;
+}
+
+function allItems(filter='all'){
+  let all=[
+    ...S.transactions.map(t=>({...t,_k:'tx'})),
+    ...S.expenses.map(e=>({...e,_k:'exp'})),
+    ...S.cashMovements.map(c=>({...c,_k:'cm'})),
+    ...S.transfers.map(t=>({...t,_k:'tr'}))
+  ];
+  const now=new Date();now.setHours(0,0,0,0);
+  const ms=new Date(now.getFullYear(),now.getMonth(),1).getTime();
+  switch(filter){
+    case 'buy':all=all.filter(x=>x._k==='tx'&&x.type==='buy');break;
+    case 'sell':all=all.filter(x=>x._k==='tx'&&x.type==='sell');break;
+    case 'transfer':all=all.filter(x=>x._k==='tr');break;
+    case 'expense':all=all.filter(x=>x._k==='exp');break;
+    case 'today':all=all.filter(x=>x.timestamp>=now.getTime());break;
+    case 'month':all=all.filter(x=>x.timestamp>=ms);break;
+  }
+  return all.sort((a,b)=>b.timestamp-a.timestamp);
+}
+function itemHTML(item){
+  if(item._k==='tx')return txHTML(item);
+  if(item._k==='exp')return expHTML(item);
+  if(item._k==='cm')return cashMHTML(item);
+  if(item._k==='tr')return trHTML(item);
+  return'';
+}
+function emptyHTML(ico,t,s=''){return`<div class="empty"><div class="empty-ico">${ico}</div><div class="empty-t">${t}</div>${s?`<div class="empty-s">${s}</div>`:''}</div>`}
+
+// ─── HOME ───
+function renderHome(){
+  const iqd=totalIQD(),usdt=totalUSDT(),profit=totalProfit();
+  document.getElementById('h-iqd').textContent=fmtN(iqd);
+  document.getElementById('h-usdt').textContent=fmtU(usdt);
+  const pe=document.getElementById('h-profit');
+  if(pe){
+    pe.textContent=fmtN(profit);
+    pe.className='dash-profit-val n '+(profit>=0?'up':'down');
+  }
+
+  // Show only ONE active (non-done) goal on home
+  const homeGoals=S.goals.filter(g=>g.showHome!==false);
+  let shownGoal=null;
+  for(const g of homeGoals){
+    const status=goalStatus(g);
+    if(status==='active'||status==='waiting'){shownGoal=g;break;}
+  }
+
+  document.getElementById('home-goals').innerHTML=shownGoal?`<div class="goal-home-card" onclick="go('goals')">
+    <div class="ghc-row">
+      <div class="ghc-title">🎯 ${esc(shownGoal.title)}</div>
+      <div class="ghc-pct">${Math.min(100,shownGoal.target>0?goalCurrent(shownGoal)/shownGoal.target*100:0).toFixed(0)}%</div>
+    </div>
+    <div style="font-size:11px;color:var(--faded);font-weight:500;margin-bottom:6px">
+      ئامانج: <strong class="n">${fmtN(shownGoal.target)} ${shownGoal.gtype==='trading'?'USDT':'IQD'}</strong>
+      ${Math.max(0,shownGoal.target-goalCurrent(shownGoal))>0?` • ماوە: <strong class="n">${fmtN(Math.max(0,shownGoal.target-goalCurrent(shownGoal)))} ${shownGoal.gtype==='trading'?'USDT':'IQD'}</strong>`:''}
+    </div>
+    <div class="ghc-bar"><div class="ghc-fill ${goalStatus(shownGoal)==='done'?'done':goalStatus(shownGoal)==='failed'?'fail':''}" style="width:${Math.min(100,shownGoal.target>0?goalCurrent(shownGoal)/shownGoal.target*100:0)}%"></div></div>
+  </div>`:'';
+
+  const items=allItems().slice(0,5);
+  document.getElementById('recent-list').innerHTML=items.length?items.map(itemHTML).join(''):emptyHTML('📊','هێشتا چالاکیەک نییە','لەسەرەوە دەست پێ بکە');
+}
+
+// ─── CASH ───
+let cashPeriod='week';
+function renderCash(){
+  const iqd=totalIQD(),usdt=totalUSDT();
+  document.getElementById('cash-iqd').textContent=fmtN(iqd);
+  document.getElementById('cash-usdt').textContent=fmtU(usdt);
+
+  // Chart buckets
+  const now=new Date();
+  const buckets=[];
+  if(cashPeriod==='week'){
+    for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);d.setHours(0,0,0,0);const wd=['ی','د','س','چ','پ','ه','ش'];buckets.push({label:wd[d.getDay()],start:d.getTime(),end:d.getTime()+864e5});}
+    document.getElementById('cash-period-lbl').textContent='ئەم ٧ ڕۆژە';
+  }else{
+    for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);const end=new Date(now.getFullYear(),now.getMonth()-i+1,1).getTime();const m=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢'];buckets.push({label:m[d.getMonth()],start:d.getTime(),end});}
+    document.getElementById('cash-period-lbl').textContent='ئەم ٦ مانگە';
+  }
+  const buyD=buckets.map(b=>S.transactions.filter(t=>t.type==='buy'&&t.timestamp>=b.start&&t.timestamp<b.end).reduce((s,t)=>s+t.total,0));
+  const sellD=buckets.map(b=>S.transactions.filter(t=>t.type==='sell'&&t.timestamp>=b.start&&t.timestamp<b.end).reduce((s,t)=>s+t.total,0));
+  const maxV=Math.max(...buyD,...sellD,1);
+  const ps=S.transactions.filter(t=>t.timestamp>=buckets[0].start);
+  const bt=ps.filter(t=>t.type==='buy').reduce((s,t)=>s+t.total,0);
+  const st=ps.filter(t=>t.type==='sell').reduce((s,t)=>s+t.total,0);
+  document.getElementById('cc-buy').textContent=fmtS(bt);
+  document.getElementById('cc-sell').textContent=fmtS(st);
+
+  document.getElementById('cash-chart').innerHTML=buckets.map((b,i)=>{
+    const bh=Math.max(3,buyD[i]/maxV*100),sh=Math.max(3,sellD[i]/maxV*100);
+    return`<div class="bc-col"><div class="bc-pair"><div class="bc-bar buy" style="height:${bh}px"></div><div class="bc-bar sell" style="height:${sh}px"></div></div><div class="bc-lbl">${b.label}</div></div>`;
+  }).join('');
+
+  // Donut
+  const bals=IQD_ACCS.map(a=>({a,b:accBal(a.id)}));
+  const totPos=bals.filter(x=>x.b>0).reduce((s,x)=>s+x.b,0);
+  document.getElementById('donut-total').textContent=fmtS(totPos);
+
+  const segs=document.getElementById('donut-segs');
+  const pos=bals.filter(x=>x.b>0);
+  if(!pos.length){segs.innerHTML='';}
+  else{
+    const cx=80,cy=80,r=62;let ang=0;
+    segs.innerHTML=pos.map(x=>{
+      const por=x.b/totPos,a=por*360,ae=ang+a;
+      const sr=ang*Math.PI/180,er=ae*Math.PI/180;
+      const x1=cx+r*Math.cos(sr),y1=cy+r*Math.sin(sr),x2=cx+r*Math.cos(er),y2=cy+r*Math.sin(er);
+      const la=a>180?1:0;
+      const path=pos.length===1?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${x.a.color}" stroke-width="18"/>`:`<path d="M ${x1} ${y1} A ${r} ${r} 0 ${la} 1 ${x2} ${y2}" fill="none" stroke="${x.a.color}" stroke-width="18" stroke-linecap="butt"/>`;
+      ang=ae;return path;
+    }).join('');
+  }
+
+  // Breakdown bar
+  const bb=document.getElementById('breakdown-bar');
+  bb.innerHTML=pos.length?pos.map(x=>`<div class="bb-seg" style="width:${x.b/totPos*100}%;background:${x.a.color}"></div>`).join(''):'<div class="bb-seg" style="width:100%;background:var(--line-soft)"></div>';
+
+  // Account rows
+  document.getElementById('acc-list').innerHTML=bals.map(x=>{
+    const pct=totPos>0?x.b/totPos*100:0;
+    return`<div class="acc-row"><div class="acc-ico" style="background:${x.a.color}">${x.a.short}</div><div class="acc-info"><div class="acc-name">${x.a.name}</div><div class="acc-pct n">${pct.toFixed(1)}% لە کۆ</div></div><div class="acc-amt"><div class="acc-amt-main n" style="color:${x.b<0?'var(--sell)':'var(--ink)'}">${fmtN(x.b)}</div><div class="acc-amt-unit">IQD</div></div></div>`;
+  }).join('')+`<div class="acc-row" style="margin-top:8px;border-top:2px solid var(--line);padding-top:12px"><div class="acc-ico" style="background:#16a34a">₮</div><div class="acc-info"><div class="acc-name">USDT</div><div class="acc-pct">دراوی دیجیتاڵ</div></div><div class="acc-amt"><div class="acc-amt-main n">${fmtU(usdt)}</div><div class="acc-amt-unit">USDT</div></div></div>`;
+
+  // Moves
+  const moves=[...S.cashMovements.map(c=>({...c,_k:'cm'})),...S.transfers.map(t=>({...t,_k:'tr'}))].sort((a,b)=>b.timestamp-a.timestamp).slice(0,20);
+  document.getElementById('cash-moves').innerHTML=moves.length?moves.map(itemHTML).join(''):emptyHTML('💵','جووڵەی نەختی نییە');
+}
+
+// ─── EXCHANGE ───
+function renderExchange(){
+  document.getElementById('ex-bal').textContent=fmtU(totalUSDT());
+  const buys=S.transactions.filter(t=>t.type==='buy'),sells=S.transactions.filter(t=>t.type==='sell');
+  document.getElementById('ex-buy-rate').textContent=buys.length?fmtN(buys[0].rate)+' IQD':'—';
+  document.getElementById('ex-sell-rate').textContent=sells.length?fmtN(sells[0].rate)+' IQD':'—';
+  const list=S.transactions.slice(0,30);
+  document.getElementById('ex-list').innerHTML=list.length?list.map(txHTML).join(''):emptyHTML('⇄','هیچ مامەڵەیەک نییە');
+}
+
+// ─── PROFIT ───
+function renderProfit(){
+  const sells=S.transactions.filter(t=>t.type==='sell');
+  const tot=totalProfit();
+  const pe=document.getElementById('profit-total');
+  if(pe){pe.textContent=(tot>=0?'+':'')+fmtN(tot);pe.className='phero-amt n '+(tot>=0?'pu':'pd2')}
+  document.getElementById('profit-sub').textContent=sells.length+' فرۆشتن';
+
+  // Dot grid — 30 days
+  const dots=document.getElementById('profit-dots');
+  if(dots){
+    let html='';
+    for(let i=29;i>=0;i--){
+      const d=new Date();d.setDate(d.getDate()-i);d.setHours(0,0,0,0);
+      const end=d.getTime()+864e5;
+      const dp=sells.filter(t=>t.timestamp>=d.getTime()&&t.timestamp<end).reduce((s,t)=>s+(t.profit||0),0);
+      let cls='pd';
+      if(i===0)cls+=' pt';
+      else if(dp>0)cls+=' pp';
+      else if(dp<0)cls+=' pl';
+      html+=`<span class="${cls}"></span>`;
+    }
+    dots.innerHTML=html;
+  }
+
+  const today=new Date();today.setHours(0,0,0,0);
+  const ms=new Date(today.getFullYear(),today.getMonth(),1).getTime();
+  const tp=sells.filter(t=>t.timestamp>=today.getTime()).reduce((s,t)=>s+(t.profit||0),0);
+  const mp=sells.filter(t=>t.timestamp>=ms).reduce((s,t)=>s+(t.profit||0),0);
+  const todayEl=document.getElementById('p-today');const monthEl=document.getElementById('p-month');
+  if(todayEl){todayEl.textContent=fmtN(tp);todayEl.style.color=tp>=0?'var(--primary-l)':'var(--sell)'}
+  if(monthEl){monthEl.textContent=fmtN(mp);monthEl.style.color=mp>=0?'var(--buy)':'var(--sell)'}
+
+  // Best day
+  const dm={};sells.forEach(t=>{const k=dayKey(t.timestamp);dm[k]=(dm[k]||0)+(t.profit||0)});
+  const dv=Object.values(dm);
+  const bd=dv.length?Math.max(...dv):0;
+  document.getElementById('p-bestday').textContent=fmtN(bd);
+
+  // Best/worst trade
+  const profs=sells.map(t=>t.profit||0);
+  const best=profs.length?Math.max(...profs):0,worst=profs.length?Math.min(...profs):0;
+  const be=document.getElementById('p-best'),we=document.getElementById('p-worst');
+  if(be){be.textContent=(best>=0?'+':'')+fmtN(best);be.style.color=best>=0?'var(--buy)':'var(--sell)'}
+  if(we){we.textContent=(worst>=0?'+':'')+fmtN(worst);we.style.color=worst>=0?'var(--buy)':'var(--sell)'}
+
+  document.getElementById('p-count').textContent=sells.length+' مامەڵە';
+  document.getElementById('profit-list').innerHTML=sells.length?sells.slice(0,30).map(txHTML).join(''):emptyHTML('📈','هێشتا قازانجێک نییە','فرۆشتنێک تۆمار بکە');
+}
+
+// ─── HISTORY (grouped by day) ───
+let histFilter='all';
+function renderHistory(){
+  const items=allItems(histFilter);
+  const el=document.getElementById('hist-grouped');
+  if(!items.length){el.innerHTML=`<div class="card">${emptyHTML('📭','هیچ تۆمارێک نەدۆزرایەوە')}</div>`;return}
+
+  // Group by day
+  const groups={};
+  items.forEach(item=>{
+    const k=dayKey(item.timestamp);
+    if(!groups[k])groups[k]={ts:k,items:[]};
+    groups[k].items.push(item);
+  });
+
+  const dayNames=['یەکشەمە','دووشەمە','سێشەمە','چوارشەمە','پێنجشەمە','هەینی','شەمە'];
+  const monthNames=['کانوونی دووەم','شوبات','ئازار','نیسان','مایس','حوزەیران','تەمموز','ئاب','ئەیلوول','تشرینی یەکەم','تشرینی دووەم','کانوونی یەکەم'];
+
+  el.innerHTML=Object.values(groups).sort((a,b)=>b.ts-a.ts).map(g=>{
+    const d=new Date(g.ts);
+    const now=new Date();now.setHours(0,0,0,0);
+    const diff=now.getTime()-g.ts;
+    let dayStr=diff===0?'ئەمڕۆ':diff===864e5?'دوێنێ':dayNames[d.getDay()]+' • '+d.getDate()+' '+monthNames[d.getMonth()];
+    const buyCnt=g.items.filter(x=>x._k==='tx'&&x.type==='buy').length;
+    const sellCnt=g.items.filter(x=>x._k==='tx'&&x.type==='sell').length;
+    const summary=[buyCnt&&`${buyCnt} کڕین`,sellCnt&&`${sellCnt} فرۆشتن`].filter(Boolean).join(' • ');
+    return`<div style="margin-bottom:10px">
+      <div class="hist-day-header">${dayStr}${summary?` <span class="hist-day-summary">— ${summary}</span>`:''}</div>
+      <div class="card" style="padding:4px 14px 4px">${g.items.map(itemHTML).join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+// ─── DEBT ───
+let debtFilter='all';
+function renderDebt(){
+  const owe=S.debts.filter(d=>d.type==='owe'&&!d.paid).reduce((s,d)=>s+d.amount,0);
+  const giv=S.debts.filter(d=>d.type==='given'&&!d.paid).reduce((s,d)=>s+d.amount,0);
+  document.getElementById('d-owe').textContent=fmtN(owe);
+  document.getElementById('d-given').textContent=fmtN(giv);
+
+  let debts=[...S.debts];
+  if(debtFilter==='owe')debts=debts.filter(d=>d.type==='owe');
+  else if(debtFilter==='given')debts=debts.filter(d=>d.type==='given');
+  else if(debtFilter==='pending')debts=debts.filter(d=>!d.paid);
+  else if(debtFilter==='paid')debts=debts.filter(d=>d.paid);
+  debts.sort((a,b)=>b.timestamp-a.timestamp);
+
+  const el=document.getElementById('debt-list');
+  if(!debts.length){el.innerHTML=`<div class="card">${emptyHTML('💳','هیچ قەرزێک نییە')}</div>`;return}
+
+  el.innerHTML=debts.map(d=>{
+    const isOwe=d.type==='owe';
+    const paid=(d.payments||[]).reduce((s,p)=>s+p.amount,0);
+    const remain=Math.max(0,d.amount-paid);
+    const pct=d.amount>0?Math.min(100,paid/d.amount*100):0;
+    const colors=['#7c3aed','#2563eb','#0891b2','#ea580c','#16a34a','#db2777','#dc2626'];
+    const ci=Math.abs(d.name.charCodeAt(0))%colors.length;
+    const cur=d.currency||'IQD';
+    return`<div class="debt-person-card" onclick="openM('${isOwe?'debt-owe':'debt-given'}',${JSON.stringify(d).replace(/"/g,'&quot;')})">
+      <div class="dpc-header">
+        <div class="dpc-avatar" style="background:${colors[ci]}">${d.name.charAt(0)}</div>
+        <div>
+          <div class="dpc-name">${esc(d.name)}</div>
+          <div class="dpc-type ${isOwe?'owe':'given'}">${isOwe?'قەرزی لام':'قەرزم داوێتە'} • ${cur}</div>
+        </div>
+        <div style="margin-right:auto"></div>
+        <span class="tag ${d.paid?'tag-ok':'tag-pend'}">${d.paid?'تەواو':'ماوە'}</span>
+      </div>
+      <div class="dpc-bar-row">
+        <span class="n" style="font-weight:600;font-size:12px">دراوەتەوە: ${fmtN(paid)} ${cur}</span>
+        <span class="n" style="font-weight:700;font-size:12px;color:${isOwe?'var(--sell)':'var(--primary-l)'}">ماوە: ${fmtN(remain)} ${cur}</span>
+      </div>
+      <div class="dpc-bar"><div class="dpc-bar-fill ${isOwe?'owe':'given'}" style="width:${pct}%"></div></div>
+      ${(d.payments||[]).length?`<div class="dpc-footer"><span>${(d.payments||[]).length} دانەوە</span><span class="n">${fmtN(d.amount)} ${cur} کۆی گشتی</span></div>`:''}
+    </div>`;
+  }).join('');
+}
+
+// ─── PARTNERS ───
+function renderPartners(){
+  const tot=totalProfit();
+  document.getElementById('pt-total').textContent=fmtI(tot);
+  const el=document.getElementById('partners-list');
+  if(!S.partners.length){el.innerHTML=`<div class="card">${emptyHTML('🤝','هاوبەشێک نییە')}</div>`;document.getElementById('partner-summary').style.display='none';return}
+
+  el.innerHTML=S.partners.map(p=>{
+    const share=tot*p.share/100;
+    const colors=['#7c3aed','#2563eb','#0891b2','#ea580c','#16a34a'];
+    const ci=Math.abs((p.name||'').charCodeAt(0))%colors.length;
+    return`<div class="partner-card">
+      <div class="pc-header">
+        <div class="pc-avatar" style="background:${colors[ci]}">${(p.name||'?').charAt(0)}</div>
+        <div>
+          <div class="pc-name">${esc(p.name)}</div>
+          <div class="pc-role">${p.share}% ڕێژەی قازانج${p.note?' • '+esc(p.note):''}</div>
+        </div>
+        <button onclick="openM('partner',${JSON.stringify(p).replace(/"/g,'&quot;')})" style="margin-right:auto;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">دەستکاری</button>
+      </div>
+      <div class="pc-stats">
+        <div class="pc-stat"><div class="pc-stat-lbl">سەرمایە</div><div class="pc-stat-val n">${fmtS(p.invest||0)}</div></div>
+        <div class="pc-stat"><div class="pc-stat-lbl">ڕێژە</div><div class="pc-stat-val n">${p.share}%</div></div>
+        <div class="pc-stat" style="background:var(--buy-bg)"><div class="pc-stat-lbl">بەشی قازانج</div><div class="pc-stat-val n" style="color:var(--buy)">${fmtS(share)}</div></div>
+      </div>
+      <div style="font-size:11px;color:var(--faded);font-weight:500;margin-bottom:4px">دابەشکردنی قازانج</div>
+      <div class="pc-profit-bar"><div class="pc-profit-fill" style="width:${p.share}%;background:${colors[ci]}"></div></div>
+    </div>`;
+  }).join('');
+
+  const totShare=S.partners.reduce((s,p)=>s+p.share,0);
+  const myShare=tot*(100-totShare)/100;
+  document.getElementById('partner-summary').style.display='block';
+  document.getElementById('partner-share-info').innerHTML=`
+    <div class="detail-row"><span class="dl">کۆی ڕێژەی هاوبەشان</span><span class="dv n">${totShare}%</span></div>
+    <div class="detail-row"><span class="dl">کۆی دابەشکراو</span><span class="dv n">${fmtI(tot*totShare/100)}</span></div>
+    <div class="detail-row"><span class="dl">بەشی من (${(100-totShare).toFixed(1)}%)</span><span class="dv n" style="color:var(--buy)">${fmtI(myShare)}</span></div>`;
+}
+
+// ─── GOALS ───
+let goalFilter='all';
+function goalCurrent(g){
+  // Each goal is independent - starts from its creation date
+  // For sequential goals: previous goal's completion date = this goal's start
+  const goalIdx=S.goals.findIndex(x=>x.id===g.id);
+  let startTs=g.timestamp||0;
+
+  // If previous goal exists and is done, this goal starts from when prev was completed
+  if(goalIdx>0){
+    const prevGoal=S.goals[goalIdx-1];
+    // Check if prev goal was completed - find when it was completed
+    const prevDone=isPrevGoalDone(prevGoal);
+    if(!prevDone) return 0; // can't progress until prev is done
+    // Start counting from prev goal completion (approx: when prev goal target was reached)
+    startTs=prevGoal._completedAt||prevGoal.timestamp||0;
+  }
+
+  const sells=S.transactions.filter(t=>t.type==='sell'&&t.timestamp>=startTs);
+  if(g.gtype==='trading') return sells.reduce((s,t)=>s+t.amount,0);
+  return sells.reduce((s,t)=>s+(t.profit||0),0);
+}
+
+function isPrevGoalDone(g){
+  const idx=S.goals.findIndex(x=>x.id===g.id);
+  let startTs=g.timestamp||0;
+  if(idx>0){
+    const prev=S.goals[idx-1];
+    if(!isPrevGoalDone(prev))return false;
+    startTs=prev._completedAt||prev.timestamp||0;
+  }
+  const sells=S.transactions.filter(t=>t.type==='sell'&&t.timestamp>=startTs);
+  const curr=g.gtype==='trading'?sells.reduce((s,t)=>s+t.amount,0):sells.reduce((s,t)=>s+(t.profit||0),0);
+  if(curr>=g.target&&!g._completedAt){
+    g._completedAt=Date.now();
+  }
+  return curr>=g.target;
+}
+function goalStatus(g){
+  const curr=goalCurrent(g);
+  if(curr>=g.target)return'done';
+  // Check if previous goal is not done yet
+  const idx=S.goals.findIndex(x=>x.id===g.id);
+  if(idx>0&&!isPrevGoalDone(S.goals[idx-1]))return'waiting';
+  if(g.deadline&&Date.now()>new Date(g.deadline).getTime()+(24*60*60*1000))return'failed';
+  return'active';
+}
+
+function renderGoals(){
+  let goals=[...S.goals];
+  if(goalFilter==='financial')goals=goals.filter(g=>g.gtype==='financial');
+  else if(goalFilter==='trading')goals=goals.filter(g=>g.gtype==='trading');
+  else if(goalFilter==='weekly')goals=goals.filter(g=>g.period==='weekly');
+  else if(goalFilter==='monthly')goals=goals.filter(g=>g.period==='monthly');
+  else if(goalFilter==='done')goals=goals.filter(g=>goalStatus(g)==='done');
+  else if(goalFilter==='failed')goals=goals.filter(g=>goalStatus(g)==='failed');
+
+  const el=document.getElementById('goals-list');
+  if(!goals.length){el.innerHTML=`<div class="card">${emptyHTML('🎯','ئامانجێک نییە')}</div>`;return}
+
+  const periodMap={daily:'ڕۆژانە',weekly:'هەفتانە',monthly:'مانگانە',custom:'تایبەت'};
+  el.innerHTML=goals.map(g=>{
+    const curr=goalCurrent(g);
+    const pct=Math.min(100,g.target>0?curr/g.target*100:0);
+    const status=goalStatus(g);
+    const unit=g.gtype==='trading'?'USDT':'IQD';
+    const badgeMap={done:'گەیشتوو ✓',active:'چالاک',failed:'نەگەیشت ✗'};
+    const remain=Math.max(0,g.target-curr);
+    return`<div class="goal-card" onclick="openM('goal',${JSON.stringify(g).replace(/"/g,'&quot;')})">
+      <div class="gc-header">
+        <div class="gc-title">${esc(g.title)}</div>
+        <div class="gc-badge ${status}">${badgeMap[status]}</div>
+      </div>
+      <div class="gc-meta">${periodMap[g.period]||''}${g.deadline?' • کۆتایی: '+new Date(g.deadline).toLocaleDateString('en-US'):''}${g.gtype==='trading'?' • بازرگانی':' • دارایی'}</div>
+      <div class="gc-bar"><div class="gc-fill ${status}" style="width:${pct}%"></div></div>
+      <div class="gc-numbers">
+        <span class="n" style="color:var(--soft);font-size:11px;font-weight:600">${fmtN(curr)} ${unit}</span>
+        <span class="n" style="font-weight:800;color:${status==='failed'?'var(--sell)':status==='done'?'var(--buy)':'var(--ink)'}">${pct.toFixed(0)}%</span>
+        <span class="n" style="color:var(--soft);font-size:11px;font-weight:600">${fmtN(g.target)} ${unit}</span>
+      </div>
+      ${remain>0?`<div style="font-size:11px;color:var(--faded);margin-top:6px;font-weight:500;text-align:center">ماوە: <strong class="n" style="color:${status==='failed'?'var(--sell)':'var(--ink)'}">${fmtN(remain)} ${unit}</strong></div>`:''}
+    </div>`;
+  }).join('');
+}
+
+// ─── ANALYTICS ───
+let anaPeriod='day';
+function renderAnalytics(){
+  const isM=anaPeriod==='month';
+  const n=isM?6:7;
+  const buckets=[];const now=new Date();
+  if(isM){for(let i=n-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);const end=new Date(now.getFullYear(),now.getMonth()-i+1,1).getTime();const mn=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢'];buckets.push({label:mn[d.getMonth()],start:d.getTime(),end});}}
+  else{for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);d.setHours(0,0,0,0);const wd=['ی','د','س','چ','پ','ه','ش'];buckets.push({label:wd[d.getDay()],start:d.getTime(),end:d.getTime()+864e5});}}
+
+  const sells=S.transactions.filter(t=>t.type==='sell');
+  const profs=buckets.map(b=>sells.filter(t=>t.timestamp>=b.start&&t.timestamp<b.end).reduce((s,t)=>s+(t.profit||0),0));
+  const maxP=Math.max(...profs.map(Math.abs),1);
+  const periodProf=profs.reduce((s,v)=>s+v,0);
+  const periodTxs=S.transactions.filter(t=>t.timestamp>=buckets[0].start);
+
+  document.getElementById('ana-label').textContent=isM?'قازانجی ٦ مانگ':'قازانجی ٧ ڕۆژ';
+  const ae=document.getElementById('ana-profit');ae.textContent=(periodProf>=0?'+':'')+fmtI(periodProf);ae.style.color=periodProf>=0?'var(--buy)':'var(--sell)';
+  document.getElementById('ana-sub').textContent=periodTxs.length+' مامەڵە';
+
+  // Chart
+  const chart=document.getElementById('ana-chart');
+  chart.innerHTML=buckets.map((b,i)=>{
+    const p=profs[i],h=Math.max(3,Math.abs(p)/maxP*120);
+    const neg=p<0?'background:var(--sell);':'';
+    return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end">
+      <div class="n" style="font-size:9px;font-weight:700;color:var(--soft)">${p===0?'':fmtS(p)}</div>
+      <div style="width:20px;border-radius:3px 3px 0 0;min-height:3px;background:var(--pgrad);${neg}height:${h}px"></div>
+      <div style="font-size:9px;color:var(--faded);font-weight:600">${b.label}</div>
+    </div>`;
+  }).join('');
+
+  const allB=S.transactions.filter(t=>t.type==='buy');
+  const allS=S.transactions.filter(t=>t.type==='sell');
+  const avgB=allB.length?allB.reduce((s,t)=>s+t.rate,0)/allB.length:0;
+  const avgSe=allS.length?allS.reduce((s,t)=>s+t.rate,0)/allS.length:0;
+  const avgP=allS.length?allS.reduce((s,t)=>s+(t.profit||0),0)/allS.length:0;
+  const bestT=allS.length?Math.max(...allS.map(t=>t.profit||0)):0;
+  const netP=totalProfit()-totalExp();
+
+  document.getElementById('aa-buy').textContent=fmtN(avgB)+' IQD';
+  document.getElementById('aa-sell').textContent=fmtN(avgSe)+' IQD';
+  document.getElementById('aa-spread').textContent=fmtN(avgSe-avgB)+' IQD';
+  document.getElementById('aa-avg').textContent=fmtI(avgP);
+  document.getElementById('aa-best').textContent=fmtI(bestT);
+  document.getElementById('aa-exp').textContent=fmtI(totalExp());
+  const npe=document.getElementById('aa-net');npe.textContent=fmtI(netP);npe.style.color=netP>=0?'var(--buy)':'var(--sell)';
+
+  // Tips
+  const tips=[];
+  if(avgSe>0&&avgB>0){
+    const spread=avgSe-avgB;
+    if(spread<30)tips.push({ico:'⚠️',t:'پراوپڕی نرخت کەمە',b:`ناوەندی پراوپڕ ${fmtN(spread)} IQD. هەوڵ بدە زیاتر بفرۆشیت بۆ زیادکردنی قازانج.`});
+    else tips.push({ico:'✅',t:'پراوپڕی نرخت باشە',b:`ناوەندی پراوپڕ ${fmtN(spread)} IQD. بەردەوام بە.`});
+  }
+  if(S.expenses.length&&totalExp()>totalProfit()*0.5)tips.push({ico:'💡',t:'خەرجیت زۆرە',b:'خەرجیت زیاتر لە ٥٠٪ی قازانجتە. پاشەکەوتکردن بۆ کارەکانی بازرگانی باشترە.'});
+  if(allS.length>2){const last3=allS.slice(0,3).map(t=>t.profit||0);if(last3.every(p=>p>0))tips.push({ico:'🔥',t:'٣ مامەڵەی باش لەدوای یەکدا',b:'تۆ ڕیکارێکی باش هەیتە! بەردەوام بە.'});}
+
+  document.getElementById('ana-tips').innerHTML=tips.map(t=>`<div class="ana-tip"><div class="ana-tip-header">${t.ico} ${t.t}</div><div class="ana-tip-body">${t.b}</div></div>`).join('');
+}
+
+// ─── EXPENSE ───
+function renderExpense(){
+  const tot=totalExp();
+  document.getElementById('exp-total').textContent=fmtN(tot);
+  const ms=new Date();ms.setDate(1);ms.setHours(0,0,0,0);
+  document.getElementById('exp-month').textContent=fmtN(S.expenses.filter(e=>e.timestamp>=ms.getTime()).reduce((s,e)=>s+e.amount,0));
+
+  const byCat={};S.expenses.forEach(e=>{byCat[e.cat]=(byCat[e.cat]||0)+e.amount});
+  const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('exp-cats').innerHTML=cats.length?cats.map(([cat,amt])=>{
+    const pct=tot>0?amt/tot*100:0;
+    return`<div class="exp-bar-row"><div class="exp-bar-hdr"><span style="font-size:12px;font-weight:700">${esc(cat)}</span><span class="n" style="font-size:12px;font-weight:800">${fmtN(amt)} <span style="color:var(--faded);font-weight:500">(${pct.toFixed(0)}%)</span></span></div><div class="exp-bar-bg"><div class="exp-bar-fill" style="width:${pct}%"></div></div></div>`;
+  }).join(''):'<div style="text-align:center;padding:16px;color:var(--faded);font-size:13px">هێشتا خەرجیەک نییە</div>';
+
+  document.getElementById('exp-list').innerHTML=S.expenses.length?S.expenses.slice(0,20).map(expHTML).join(''):emptyHTML('🧾','خەرجیەک نییە');
+}
+
+// ═══════════════ CLEAR DATA ═══════════════
+function clearAllData(){
+  const ov=document.createElement('div');
+  ov.className='clear-overlay';
+  ov.innerHTML=`<div class="clear-box">
+    <div style="font-size:42px;margin-bottom:12px">🗑</div>
+    <div style="font-size:17px;font-weight:800;margin-bottom:8px">سڕینەوەی هەموو داتاکان</div>
+    <div style="font-size:12px;color:var(--soft);line-height:1.7;margin-bottom:20px">هەموو مامەڵە، قاسە، قەرز، هاوبەش و ئامانجەکان دەسڕێنەوە.<br><strong style="color:var(--sell)">ئەمە ناتوانرێت بیگەڕێنیتەوە!</strong></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button id="cc-no" style="min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">نەخێر</button>
+      <button id="cc-yes" style="min-height:46px;border-radius:12px;border:none;background:var(--sell);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">بەڵێ، بسرەوە</button>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+  document.getElementById('cc-no').onclick=()=>{document.body.removeChild(ov);toast('هەڵوەشاندەوە','')};
+  document.getElementById('cc-yes').onclick=()=>{
+    document.body.removeChild(ov);
+    ['transactions','cashMovements','transfers','expenses','debts','partners','goals','goalHistory'].forEach(k=>S[k]=[]);
+    save();renderAll();go('home');toast('هەموو داتاکان سڕانەوە ✓','ok');
+  };
+}
+
+// ═══════════════ CALCULATOR ═══════════════
+let calcTab='auto';
+
+function calcAuto(){
+  const usdt=totalUSDT();
+  const sellRate=parseFloat(document.getElementById('ca-sell-rate')?.value)||0;
+  document.getElementById('ca-usdt-bal').textContent=fmtU(usdt);
+  document.getElementById('ca-r-usdt').textContent=fmtU(usdt)+' USDT';
+  document.getElementById('ca-r-sellrate').textContent=sellRate?fmtN(sellRate)+' IQD':'— IQD';
+
+  if(sellRate>0&&usdt>0){
+    const{avgCost}=fifoCost(usdt,null);
+    document.getElementById('ca-r-buycost').textContent=avgCost>0?fmtN(Math.round(avgCost))+' IQD':'— IQD';
+    const profit=(sellRate-avgCost)*usdt;
+    const isP=profit>=0;
+    const pe=document.getElementById('ca-r-profit');
+    const le=document.getElementById('ca-r-lbl');
+    pe.textContent=(isP?'+':'')+fmtN(profit)+' IQD';
+    pe.style.color=isP?'var(--buy)':'var(--sell)';
+    le.textContent=isP?'🟢 قازانج':'🔴 زەرەر';
+    le.style.color=isP?'var(--buy)':'var(--sell)';
+    document.getElementById('ca-r-buycost').textContent=avgCost>0?fmtN(Math.round(avgCost))+' IQD':'— IQD';
+  }
+}
+
+function calcManual(){
+  const amt=parseFloat(document.getElementById('cm-amount')?.value)||0;
+  const buy=parseFloat(document.getElementById('cm-buy')?.value)||0;
+  const sell=parseFloat(document.getElementById('cm-sell')?.value)||0;
+  const cost=amt*buy;
+  const rev=amt*sell;
+  const profit=rev-cost;
+  const isP=profit>=0;
+
+  document.getElementById('cm-r-cost').textContent=fmtN(cost)+' IQD';
+  document.getElementById('cm-r-rev').textContent=fmtN(rev)+' IQD';
+
+  const pe=document.getElementById('cm-r-profit');
+  const le=document.getElementById('cm-r-lbl');
+  const pct=document.getElementById('cm-r-pct');
+
+  pe.textContent=(isP?'+':'')+fmtN(profit)+' IQD';
+  pe.style.color=isP?'var(--buy)':'var(--sell)';
+  le.textContent=isP?'🟢 قازانج':'🔴 زەرەر';
+  le.style.color=isP?'var(--buy)':'var(--sell)';
+  if(cost>0)pct.textContent='ڕێژەی قازانج: '+(profit/cost*100).toFixed(1)+'%';
+  else pct.textContent='';
+}
+
+function renderCalc(){
+  // Update auto calc USDT balance
+  const el=document.getElementById('ca-usdt-bal');
+  if(el){el.textContent=fmtU(totalUSDT());calcAuto();}
+}
+
+
+function exportCSV(){
+  const all=[
+    ...S.transactions.map(t=>({Type:t.type==='buy'?'Buy':'Sell',Account:getAcc(t.accountId).name,Amount:t.amount,Rate:t.rate,Total:t.total,Profit:t.profit||0,Note:t.note||'',Date:new Date(t.timestamp).toLocaleString('en-US')})),
+    ...S.expenses.map(e=>({Type:'Expense',Account:getAcc(e.accountId).name,Amount:'',Rate:'',Total:e.amount,Profit:'',Note:`${e.cat} - ${e.note||''}`,Date:new Date(e.timestamp).toLocaleString('en-US')}))
+  ];
+  if(!all.length){toast('هیچ داتایەک نییە','err');return}
+  const h=['Type','Account','Amount','Rate','Total','Profit','Note','Date'];
+  const csv='\ufeff'+h.join(',')+'\n'+all.map(r=>h.map(k=>`"${(r[k]||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='usdt-'+Date.now()+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);
+  toast('CSV ناردرا ✓','ok');
+}
+function exportJSON(){
+  const data=JSON.stringify(S,null,2);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  a.download='usdt-backup-'+Date.now()+'.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  toast('پاشەکەوت کرا ✓','ok');
+}
+function handleImport(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(!confirm('گەڕاندنەوەی داتا؟ داتای ئێستا دەسڕێتەوە.'))return;S={...S,...d};save();renderAll();toast('گەڕێندرایەوە ✓','ok')}catch{toast('فایل دروست نییە','err')}};
+  r.readAsText(f);e.target.value='';
+}
+
+// ═══════════════ UI ═══════════════
+function toast(msg,type=''){
+  const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+(type==='ok'?'ok':type==='err'?'err':'');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+function go(sec){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+sec)?.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleTheme(){S.theme=S.theme==='light'?'dark':'light';document.body.dataset.theme=S.theme;save()}
+
+// ═══════════════ INIT ═══════════════
+function init(){
+  load();
+  document.body.dataset.theme=S.theme||'light';
+  document.getElementById('todayDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'});
+
+  document.getElementById('themeBtn').addEventListener('click',toggleTheme);
+  document.getElementById('exportBtn').addEventListener('click',()=>{
+    const ov=document.createElement('div');
+    ov.style.cssText='position:fixed;inset:0;background:rgba(10,20,48,.5);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)';
+    ov.innerHTML=`<div style="background:var(--card);border-radius:20px;padding:22px 18px;width:100%;max-width:320px;text-align:center">
+      <div style="font-size:16px;font-weight:800;margin-bottom:16px">ناردن / گەڕاندنەوە</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button onclick="exportJSON();document.body.removeChild(this.closest('.exp-ov'))" class="exp-ov" style="min-height:46px;border-radius:12px;border:none;background:var(--primary-l);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">💾 پاشەکەوتکردن (JSON)</button>
+        <button onclick="exportCSV();document.body.removeChild(this.closest('.exp-ov'))" style="min-height:46px;border-radius:12px;border:none;background:var(--buy);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">📊 ناردن بە CSV</button>
+        <button onclick="document.getElementById('import-file').click();document.body.removeChild(this.closest('.exp-ov'))" style="min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">📥 گەڕاندنەوە (JSON)</button>
+        <button onclick="document.body.removeChild(this.closest('.exp-ov'))" style="min-height:40px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--soft);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">داخستن</button>
+      </div>
+    </div>`;
+    ov.className='exp-ov';
+    document.body.appendChild(ov);
+    ov.addEventListener('click',e=>{if(e.target===ov)document.body.removeChild(ov)});
+  });
+  document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+
+  // History filter pills
+  document.querySelectorAll('[data-hf]').forEach(p=>{
+    p.addEventListener('click',()=>{document.querySelectorAll('[data-hf]').forEach(x=>x.classList.remove('active'));p.classList.add('active');histFilter=p.dataset.hf;renderHistory()});
+  });
+  // Debt filter pills
+  document.querySelectorAll('[data-df]').forEach(p=>{
+    p.addEventListener('click',()=>{document.querySelectorAll('[data-df]').forEach(x=>x.classList.remove('active'));p.classList.add('active');debtFilter=p.dataset.df;renderDebt()});
+  });
+  // Goal filter pills
+  document.querySelectorAll('[data-gf]').forEach(p=>{
+    p.addEventListener('click',()=>{document.querySelectorAll('[data-gf]').forEach(x=>x.classList.remove('active'));p.classList.add('active');goalFilter=p.dataset.gf;renderGoals()});
+  });
+  // Analytics tabs
+  document.querySelectorAll('[data-ct]').forEach(t=>{
+    t.addEventListener('click',()=>{
+      document.querySelectorAll('[data-ct]').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');calcTab=t.dataset.ct;
+      document.getElementById('calc-auto').style.display=calcTab==='auto'?'block':'none';
+      document.getElementById('calc-manual').style.display=calcTab==='manual'?'block':'none';
+    });
+  });
+  document.querySelectorAll('[data-ap]').forEach(t=>{
+    t.addEventListener('click',()=>{document.querySelectorAll('[data-ap]').forEach(x=>x.classList.remove('active'));t.classList.add('active');anaPeriod=t.dataset.ap;renderAnalytics()});
+  });
+  // Cash period
+  document.querySelectorAll('[data-cp]').forEach(btn=>{
+    btn.addEventListener('click',()=>{document.querySelectorAll('[data-cp]').forEach(x=>x.classList.remove('active'));btn.classList.add('active');cashPeriod=btn.dataset.cp;renderCash()});
+  });
+
+  // Goal auto-check daily
+  function checkGoalDeadlines(){
+    let changed=false;
+    S.goals.forEach(g=>{
+      if(g.period==='daily'){
+        const now=new Date();now.setHours(23,59,59,999);
+        if(Date.now()<=now.getTime()){
+          const curr=goalCurrent(g);
+          if(curr>=g.target&&!g._notified){g._notified=true;changed=true;}
+        }
+      }
+    });
+    if(changed){save();renderAll();}
+  }
+  checkGoalDeadlines();
+  setInterval(checkGoalDeadlines,60000);
+
+  renderAll();
+}
+
+init();
+</script>
+<script>
+// PWA Manifest
+const manifest = {
+  name: 'USDT کارگێڕ',
+  short_name: 'USDT کارگێڕ',
+  description: 'بەڕێوەبردنی USDT و دینار',
+  start_url: './',
+  display: 'standalone',
+  background_color: '#0a1430',
+  theme_color: '#1e40af',
+  orientation: 'portrait',
+  icons: [
+    {src:'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 192 192\'%3E%3Cdefs%3E%3ClinearGradient id=\'g\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'%3E%3Cstop offset=\'0\' stop-color=\'%232563eb\'/%3E%3Cstop offset=\'1\' stop-color=\'%231e40af\'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=\'192\' height=\'192\' rx=\'40\' fill=\'url(%23g)\'/%3E%3Ccircle cx=\'96\' cy=\'84\' r=\'36\' fill=\'none\' stroke=\'white\' stroke-width=\'7\'/%3E%3Ctext x=\'96\' y=\'94\' text-anchor=\'middle\' font-size=\'32\' font-weight=\'900\' font-family=\'Arial\' fill=\'white\'%3E%24%3C/text%3E%3C/svg%3E',size:'192x192',type:'image/svg+xml'},
+    {src:'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 512 512\'%3E%3Cdefs%3E%3ClinearGradient id=\'g\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'%3E%3Cstop offset=\'0\' stop-color=\'%232563eb\'/%3E%3Cstop offset=\'1\' stop-color=\'%231e40af\'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=\'512\' height=\'512\' rx=\'100\' fill=\'url(%23g)\'/%3E%3Ccircle cx=\'256\' cy=\'220\' r=\'96\' fill=\'none\' stroke=\'white\' stroke-width=\'18\'/%3E%3Ctext x=\'256\' y=\'248\' text-anchor=\'middle\' font-size=\'88\' font-weight=\'900\' font-family=\'Arial\' fill=\'white\'%3E%24%3C/text%3E%3C/svg%3E',size:'512x512',type:'image/svg+xml'}
+  ]
+};
+const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+const manifestUrl = URL.createObjectURL(blob);
+document.getElementById('pwa-manifest').href = manifestUrl;
+
+// Install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault();
+  deferredPrompt = e;
+  showInstallBanner();
+});
+
+function showInstallBanner(){
+  if(document.getElementById('installBanner')) return;
+  const b = document.createElement('div');
+  b.id = 'installBanner';
+  b.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff;padding:12px 20px;border-radius:16px;font-size:13px;font-weight:700;z-index:999;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(37,99,235,0.4);cursor:pointer;white-space:nowrap;font-family:Vazirmatn,sans-serif';
+  b.innerHTML = '<span style="font-size:20px">📲</span> داگرتنی بەرنامە <button onclick="installApp()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;padding:5px 10px;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:700;font-size:12px">داگرتن</button><button onclick="document.getElementById(\'installBanner\').remove()" style="background:none;border:none;color:rgba(255,255,255,0.7);cursor:pointer;font-size:18px;padding:0 4px">×</button>';
+  document.body.appendChild(b);
+}
+
+function installApp(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(r=>{ deferredPrompt=null; const b=document.getElementById('installBanner'); if(b) b.remove(); });
+}
+</script>
+</body>
+</html>
